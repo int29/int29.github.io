@@ -3,7 +3,7 @@ name: "int29's DS Blog"
 title: "int29's DS Blog"
 description: "DS에대한 모든것을 공부하고 남기는곳"
 logo: 'assets/images/tech.png'
-favicon: 'assets/images/tech.png'
+favicon: 
 baseurl: /
 google_analytics: '' #GA ID입력
 disqus: 'demowebsite'
