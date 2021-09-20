@@ -1,5 +1,5 @@
 ---
-layout: ETC
-title: etc
+layout: etc
+title: ETC
 permalink: /etc
 ---
