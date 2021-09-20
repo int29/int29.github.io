@@ -4,7 +4,7 @@ title:  "102. config.yml 과 navigation 수정하고 첫째 글 업로드하기"
 author: int29
 categories: [ETC]
 tags: [github.io, Web]
-image: 
+image: assets/images/etc/header.jpg
 description: "다운받은 깃허브 블로그 테마를 커스터마이징 하고 포스트를 작성하는 세부방법에 대한 포스트입니다."
 featured: false
 hidden: false
@@ -98,29 +98,28 @@ Navigation이란 상단의 메뉴바를 의미한다. 연재를 시작할 주제
         <!-- Begin Menu -->
             <ul class="navbar-nav ml-auto">
 
-                {% if page.url == "/" %}
+                {% raw %} {% if page.url == "/" %} {% endraw %}
                 <li class="nav-item active">
-                {% else %}
+                {% raw %} {% else %} {% endraw %}
                 <li class="nav-item">
-                {% endif %}
-	                <a class="nav-link" href="{{ site.baseurl }}/index.html">Home</a>
-                </li>
-							
-				<!--ML/DL메뉴 아이템 추가-->
-				{% if page.url == "/ml" %}
+                {% raw %} {% endif %} {% endraw %}
+	            <a class="nav-link" href="{% raw %}{{ site.baseurl }}{% endraw %}/index.html">Home</a>
+                </li>		
+                <!--ML/DL메뉴 아이템 추가-->
+                {% raw %} {% if page.url == "/ml" %} {% endraw %}
                 <li class="nav-item active">
-                {% else %}
+                {% raw %} {% else %} {% endraw %}
                 <li class="nav-item">
-                {% endif %}
-                <a class="nav-link" href="{{ site.baseurl }}/ml">ML</a>
+                {% raw %} {% endif %} {% endraw %}
+                <a class="nav-link" href="{% raw %}{{ site.baseurl }}/{% endraw %}ml">ML</a>
                 </li>
 
-                {% if page.url == "/dl" %}
+                {% raw %} {% if page.url == "/dl" %} {% endraw %}
                 <li class="nav-item active">
-                {% else %}
+                {% raw %} {% else %} {% endraw %}
                 <li class="nav-item">
-                {% endif %}
-                <a class="nav-link" href="{{ site.baseurl }}/ml">DL</a>
+                {% raw %} {% endif %} {% endraw %}
+                <a class="nav-link" href="{% raw %}{{ site.baseurl }}{% endraw %}/ml">DL</a>
                 </li>
             </ul>
         <!-- End Menu -->
@@ -134,28 +133,28 @@ Navigation이란 상단의 메뉴바를 의미한다. 연재를 시작할 주제
 [https://shopify.github.io/liquid/basics/introduction/](https://shopify.github.io/liquid/basics/introduction/)
 
 ```html
-{% if page.url == "/" %}
+{% raw %} {% if page.url == "/" %} {% endraw %}
 <li class="nav-item active">
-{% else %}
+{% raw %} {% else %} {% endraw %}
 <li class="nav-item">
-{% endif %}
-<a class="nav-link" href="{{ site.baseurl }}/index.html">Home</a>
+{% raw %} {% endif %} {% endraw %}
+<a class="nav-link" href="{% raw %}{{ site.baseurl }}{% endraw %}/index.html">Home</a>
 </li>
 <!--ML/DL메뉴 아이템 추가-->
-{% if page.url == "/ml" %}
+{% raw %} {% if page.url == "/ml" %} {% endraw %}
 <li class="nav-item active">
-{% else %}
+{% raw %} {% else %} {% endraw %}
 <li class="nav-item">
-{% endif %}
-<a class="nav-link" href="{{ site.baseurl }}/ml.html">ML</a>
+{% raw %} {% endif %} {% endraw %}
+<a class="nav-link" href="{% raw %}{{ site.baseurl }}{% endraw %}/ml.html">ML</a>
 </li>
 
-{% if page.url == "/dl" %}
+{% raw %} {% if page.url == "/dl" %} {% endraw %}
 <li class="nav-item active">
-{% else %}
+{% raw %} {% else %} {% endraw %}
 <li class="nav-item">
-{% endif %}
-<a class="nav-link" href="{{ site.baseurl }}/dl.html">DL</a>
+{% raw %} {% endif %} {% endraw %}
+<a class="nav-link" href="{% raw %}{{ site.baseurl }}{% endraw %}/dl.html">DL</a>
 </li>
 ```
 
@@ -169,7 +168,7 @@ Navigation이란 상단의 메뉴바를 의미한다. 연재를 시작할 주제
 
 #### (2) ml.html, dl.html 파일 추가하기
 
-아래와 같이 default.html로 메뉴바를 추가했지만, `href="{{ site.baseurl }}/ml.html` 에 대한 html파일이 없어 ML / DL 메뉴를 추가해도 에러가 뜰 것이다. 따라서 ml.html과 dl.html을 추가하도록 하자. 
+아래와 같이 default.html로 메뉴바를 추가했지만, `href="{% raw %}{{ site.baseurl }}{% endraw %}/ml.html` 에 대한 html파일이 없어 ML / DL 메뉴를 추가해도 에러가 뜰 것이다. 따라서 ml.html과 dl.html을 추가하도록 하자. 
 
 ml.html은 default.html과 같은 _layout 디렉토리에 아래와 같이 추가한다.
 
@@ -181,26 +180,26 @@ permalink: "/ml.html"
 ---
 
 <div class="row listrecent">
-{% for category in site.categories %}
-{% if category[0] == "ml" %}
+{% raw %} {% for category in site.categories %} {% endraw %}
+{% raw %} {% if category[0] == "ml" %} {% endraw %}
 <div class="section-title col-md-12 mt-4">
-<h2 id="{{ category[0] | replace: " ","-" }}"><span class="text-capitalize">{{ category[0] }}과 관련된 글</span></h2>
+<h2 id="{{ category[0] | replace: " ","-" }}"><span class="text-capitalize">{% raw %} {{ category[0] }} {% endraw %} 과 관련된 글</span></h2>
 </div>
 
-{% assign pages_list = category[1] %}
-    {% for post in pages_list %}
-        {% if post.title != null %}
-            {% if group == null or group == post.group %}
-                {% include postbox.html %}
-            {% endif %}
-        {% endif %}
-{% endfor %}
+{% raw %} {% assign pages_list = category[1] %} {% endraw %}
+    {% raw %} {% for post in pages_list %} {% endraw %}
+        {% raw %} {% if post.title != null %} {% endraw %}
+            {% raw %} {% if group == null or group == post.group %} {% endraw %}
+                {% raw %} {% include postbox.html %} {% endraw %}
+            {% raw %} {% endif %} {% endraw %}
+        {% raw %} {% endif %} {% endraw %}
+{% raw %} {% endfor %} {% endraw %}
 
-{% assign pages_list = nil %}
-{% assign group = nil %}
+{% raw %} {% assign pages_list = nil %} {% endraw %}
+{% raw %} {% assign group = nil %} {% endraw %}
 
-{% endif %}
-{% endfor %}
+{% raw %} {% endif %} {% endraw %}
+{% raw %} {% endfor %} {% endraw %}
 </div>
 ```
 
@@ -222,26 +221,26 @@ permalink: "/dl.html"
 ---
 
 <div class="row listrecent">
-{% for category in site.categories %}
-{% if category[0] == "ml" %}
+{% raw %} {% for category in site.categories %} {% endraw %}
+{% raw %} {% if category[0] == "ml" %} {% endraw %}
 <div class="section-title col-md-12 mt-4">
 <h2 id="{{ category[0] | replace: " ","-" }}"><span class="text-capitalize">{{ category[0] }}과 관련된 글</span></h2>
 </div>
 
-{% assign pages_list = category[1] %}
-    {% for post in pages_list %}
-        {% if post.title != null %}
-            {% if group == null or group == post.group %}
-                {% include postbox.html %}
-            {% endif %}
-        {% endif %}
-{% endfor %}
+{% raw %} {% assign pages_list = category[1] %} {% endraw %}
+    {% raw %} {% for post in pages_list %} {% endraw %}
+        {% raw %} {% if post.title != null %} {% endraw %}
+            {% raw %} {% if group == null or group == post.group %} {% endraw %}
+                {% raw %} {% include postbox.html %} {% endraw %}
+            {% raw %} {% endif %} {% endraw %}
+        {% raw %} {% endif %} {% endraw %}
+{% raw %} {% endfor %} {% endraw %}
 
-{% assign pages_list = nil %}
-{% assign group = nil %}
+{% raw %} {% assign pages_list = nil %} {% endraw %}
+{% raw %} {% assign group = nil %} {% endraw %}
 
-{% endif %}
-{% endfor %}
+{% raw %} {% endif %} {% endraw %}
+{% raw %} {% endfor %} {% endraw %}
 </div>
 ```
 
@@ -325,22 +324,23 @@ Site Title 부분은 아래와 같이 수정해주자.
 ```html
 <!-- Site Title
 ================================================== -->
-{% if page.url == "/" %}
+{% raw %} {% if page.url == "/" %} {% endraw %}
 <div class="mainheading">
-    <h1 class="sitetitle">{{ site.name }}</h1>
+    <h1 class="sitetitle">{% raw %} {{ site.name }} {% endraw %}</h1>
     <p class="lead">
-        {{ site.description }}
+        {% raw %} {{ site.description }} {% endraw %}
     </p>
 </div>
-{% endif %}
+{% raw %} {% endif %} {% endraw %}
 ```
 
 메일구독기능의 경우 현재 필요하지 않고, 유용성이 적을것같아 삭제한다. 아래 부분을 default.html파일에서 삭제하면 된다.
 
 ```html
-{% if site.mailchimp-list %}
+
 <!-- Bottom Alert Bar
 ================================================== -->
+{% raw %} {% if site.mailchimp-list %} {% endraw %}
 <div class="alertbar">
 	<div class="container text-center">
 		<span><img src="{{ site.baseurl }}/{{ site.logo }}" alt="{{site.title}}"> &nbsp; Never miss a <b>story</b> from us, subscribe to our newsletter</span>
@@ -352,7 +352,8 @@ Site Title 부분은 아래와 같이 수정해주자.
         </form>
 	</div>
 </div>
-{% endif %}
+{% raw %} {% endif %} {% endraw %}
+
 ```
 
 메인화면은 Featured와 All Stroies 로 나뉘어 있는데, Featured를 `시리즈 1화모음` 으로, All Stories는 최신글모음 으로 수정하자.  
