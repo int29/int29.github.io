@@ -1,11 +1,11 @@
 ---
 layout: post
-title:  "101. github.io 테마 세팅하기"
+title:  "102. config.yml 과 navigation 수정하고 첫째 글 업로드하기"
 author: int29
 categories: [ETC]
 tags: [github.io, Web]
 image: assets/images/etc/header.jpg
-description: "깃허브 블로그 테마를 다운받고 적용 및 커스터마이징 하는 세부방법에 대한 포스트입니다."
+description: "다운받은 깃허브 블로그 테마를 커스터마이징 하고 포스트를 작성하는 세부방법에 대한 포스트입니다."
 featured: false
 hidden: false
 toc: true
