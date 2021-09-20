@@ -8,14 +8,12 @@ image: assets/images/etc/header.jpg
 description: "다운받은 깃허브 블로그 테마를 커스터마이징 하고 포스트를 작성하는 세부방법에 대한 포스트입니다."
 featured: false
 hidden: false
-toc: true
+toc: false
 ---
 다운받은 깃허브 블로그 테마를 커스터마이징 하고 포스트를 작성하는 세부방법에 대한 포스트입니다.
 
-<시리즈 안내><br>
-[시리즈 1편]({{ site.baseurl }}/101_github_io_테마_세팅하기/)
-
-
+**Github.io 블로그 만들기 시리즈 목록** <br>
+1. [시리즈 1편]({{ site.baseurl }}/101_github_io_테마_세팅하기/)
 
 ## 102. config.yml 과 navigation 수정하고 첫째 글 업로드하기
 지킬(jekyll) 테마의 경우 config.yml을 통해 테마의 기본적인 정보들을 컨트롤하게 되어있다. 본격적으로 블로그를 커스터마이징하기 전에 블로그 타이틀이나, 작성자와 같은 기본적인 정보를 수정해보자.
