@@ -48,9 +48,7 @@ ga('send', 'pageview');
     <div class="container pr-0">
 
     <!-- Begin Logo -->
-    <a class="navbar-brand" href="{{ site.baseurl }}/">
-    <img src="{{ site.baseurl }}/{{ site.logo }}" alt="{{ site.name }}">
-    </a>
+    <a class="navbar-brand" href="{{ site.baseurl }}/">{{ site.name }}</a>
     <!-- End Logo -->
 
     <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarMediumish" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
@@ -112,21 +110,13 @@ ga('send', 'pageview');
     </p>
 </div>
 {% endif %}
-<!-- Content
-================================================== -->
-<div class="main-content">
-    {{ content }}
-</div>
-    
-</div>
-
 <!-- Categories Jumbotron
-================================================== -->
+==================================================
 <div class="jumbotron fortags">
 	<div class="d-md-flex h-100">
 		<div class="col-md-4 transpdark align-self-center text-center h-100">
             <div class="d-md-flex align-items-center justify-content-center h-100">
-                <h2 class="d-md-block align-self-center py-1 font-weight-light">Explore <span class="d-none d-md-inline">→</span></h2>
+                <a class="nav-link" href="{{ site.baseurl }}/categories.html">모든 카테고리</a>
             </div>
 		</div>
 		<div class="col-md-8 p-5 align-self-center text-center">
@@ -143,6 +133,14 @@ ga('send', 'pageview');
             {% assign categories_list = nil %}
 		</div>
 	</div>
+</div>-->
+
+<!-- Content
+================================================== -->
+<div class="main-content">
+    {{ content }}
+</div>
+    
 </div>
 
 <!-- Begin Footer
@@ -154,7 +152,7 @@ ga('send', 'pageview');
                 Copyright © {{ site.time | date: "%Y" }} {{ site.name }} 
             </div>
             <div class="col-md-6 col-sm-6 text-center text-lg-right">    
-                <a target="_blank" href="https://www.wowthemes.net/mediumish-free-jekyll-template/">Mediumish Jekyll Theme</a> by WowThemes.net
+                <a target="_blank" href="https://www.wowthemes.net/mediumish-free-jekyll-template/"></a>
             </div>
         </div>
     </div>
