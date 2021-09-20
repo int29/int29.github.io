@@ -13,7 +13,8 @@ toc: true
 다운받은 깃허브 블로그 테마를 커스터마이징 하고 포스트를 작성하는 세부방법에 대한 포스트입니다.
 
 <시리즈 안내><br>
-[시리즈 1편][{{ site.baseurl }}/102-config_yml_과_navigation_수정하고_첫째_글_업로드하기/]
+[시리즈 1편]({{ site.baseurl }}/101_github_io_테마_세팅하기/)
+
 
 
 ## 102. config.yml 과 navigation 수정하고 첫째 글 업로드하기
