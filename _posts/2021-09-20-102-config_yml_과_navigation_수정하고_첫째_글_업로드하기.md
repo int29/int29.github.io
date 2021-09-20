@@ -12,68 +12,341 @@ toc: true
 ---
 다운받은 깃허브 블로그 테마를 커스터마이징 하고 포스트를 작성하는 세부방법에 대한 포스트입니다.
 
+<시리즈 안내><br>
+[시리즈 1편][{{ site.baseurl }}/102-config_yml_과_navigation_수정하고_첫째_글_업로드하기/]
+
+
 ## 102. config.yml 과 navigation 수정하고 첫째 글 업로드하기
+지킬(jekyll) 테마의 경우 config.yml을 통해 테마의 기본적인 정보들을 컨트롤하게 되어있다. 본격적으로 블로그를 커스터마이징하기 전에 블로그 타이틀이나, 작성자와 같은 기본적인 정보를 수정해보자.
 
-제일 처음  github.io 블로그를 시작했을 때, 예쁘고 잘 카테고리되어 있으며 글 목록이 한눈에 들어오는 테마를 찾았었다. 하지만 내가 딱 원한는 테마를 발견할 수 없어 결국 카테고리 네비게이션 시스템에 잘 정리된 티스토리로 블로그를 운영하였었다.
+_config.yml에 입력한 정보들을 통해 이후 다른 layout에서 사용하기 때문에 아래와 같이 수정하여 기본적인 정보들을 먼저 수정해야한다.
 
-일일 방문자와 글수는 많지 않지만, 몇개월간 티스토리 블로그를 운영하며 느낀점은 크게 2가지였다. 
+### 1. _config.yml 수정
 
-1. 검색을 통해 유입한 유저들이 전체의 90%이상이었으며
-2. 유입한 유저들은 시리즈물일 경우 포스트 상단의 네비게이션 링크를 통해 다른글들도 살펴보는 유저들이 압도적으로 많았다는것이다. 
+#### # Site 수정
 
-근데, 티스토리의 경우 코드 블록 삽입이 너무 불편하고, 개별 코드블록마다 편집을 해야 하여 기술블로그를 운영하기 귀찮은점들이 많았다. 따라서 마크다운으로 생성 편집하기 쉬운 github.io 블로그와 티스토리 블로그를 동시에 운영해야할 필요성을 느끼게 되었고 다시금 github.io 블로그 생성을 시도하게 되었다.
-
-테마를 고를 때 살펴봤던 부분은 Featured 부분이 존재하는지 였다. 이 Featured 구역을 통해서 개별 연재 시리즈의 1화들을 소개하여, 유입 유저의 체류시간과 유저 평균 PV(PageViewCount)를 늘리기 위해 필수적인 부분이었다.
-
-내가 사용한 테마는 Mediumish 테마로 글 목록이 카드섹션이라 조금 불편하더라도, Featured 옵션과 커스터마이징이 쉬운 테마 위주로 골랐다. 해당 테마는 아래링크를 통해 무료로 다운로드 받을 수 있다.
-
-[https://wowthemesnet.github.io/mediumish-theme-jekyll/](https://wowthemesnet.github.io/mediumish-theme-jekyll/)
-
-### 01. 로컬에서 테마실행 환경 세팅하기
-
-github.io 저장소에 수정마다 push하여 변경을 살펴볼수 있으나, 수정사항의 반영이 1분~2분정도 늦고 에러가 나올경우 어느곳에서 에러가 나오는지 파악하기가 어려워 개발단계에서는 딱히 좋은 액션이 아니다. 따라서 로컬에서 개발&테스트하고, 개별 테스트에 대해서 만족하면 저장소에 커밋하는 환경의 세팅이 필요하다.
+Site관련 항목은 주로 사이트에 대한 meta정보을 다루고 있다. google_analytics 항목부터는 선택영역이니, 필요한 경우 채우도록 하자. 
 
 ```bash
-# 참고 : https://mizykk.tistory.com/124
-
-brew install rbenv ruby-build
-rbenv install 2.6.5
-rbenv global 2.6.5
-
-# vi 에디터 실행
-vi ~/.zshrc
+# 파일명 : ./_config.yml 
+# Site
+name: "int29's DS Blog" #(1)
+title: "int29's DS Blog" #(2)
+description: "DS에대한 모든것을 공부하고 남기는곳" #(3)
+logo: 'assets/images/tech.png' #(4)
+favicon: 'assets/images/tech.png' #(5)
+baseurl: 
+google_analytics: '' #GA ID입력
+disqus: 'demowebsite'
+mailchimp-list: '' #mailchimp
+include: ["_pages"]
+permalink: /:title/
 ```
 
-위 설치한 rbenv를 시스템 PATH에 아래와같이 추가한 후 `:wq` 버튼을 눌러 저장한다.
+> _config.yml의 1번부터 5번에 대응하는 웹요소의 경우 아래 사진을 통해 확인 가능하다.
+(favicon의 경우 아직 업데이트가 안됐음.)
+
+![01]({{ site.baseurl }}/assets/images/etc/102_01.png)
+
+#### # Authors 수정
+
+Authors관련 항목은 블로그 글쓴이에 대한 정보를 핸들링하는 곳이다. 기본적인 정보는 아래와 같이 적어 완성 가능하다. 
 
 ```bash
-# vi 에디터 화면
-# 파일명 : ~/.zshrc
-export PATH={$Home}/.rbenv/bin:$PATH && \
-eval "$(rbenv init -)"
+# Authors
+authors:
+  int29:  # Authors 항목
+    name: int29 # 이름
+    display_name: int29 # 웹에 표시될 이름
+    gravatar: 
+    email: 
+    web: https://int29.github.io # Author 대표홈페이지
+    twitter: 
+    description: "개발과 연구가 너무 좋은 직장인" # Author 소개
 ```
 
-위 추가한 시스템PATH를 `source ~/.zshrc` 명령어를 통해 업데이트해준후 bundler를 설치한다.
+## 2. 상단 Navigation 수정
 
-```bash
-# 업데이트한 PATH를 적용함
-source ~/.zshrc
+Navigation이란 상단의 메뉴바를 의미한다. 
 
-# bundler 설치
-gem install bundler
+거창한 메뉴들이 있지만 정작 글이 없는 경우 유저로 하여금 썩 좋지 못한 느낌을 주기 때문에 당장 업로드가 가능한 메뉴인 ML, DL관련한 네비게이션만 만들어 놓기로 하였다. 
+
+![02]({{ site.baseurl }}/assets/images/etc/102_02.png)
+
+
+네비게이션을 수정하거나 생성하기 위해서는 _layout 디렉토리의 default.html을 수정하고, `ml.html,` `dl.html`  _page디렉토리에 `ML.md`, `DL.md` 파일을 생성해주면 된다.
+
+### (1) default.html 에 ML/DL 항목 추가하기
+
+default.html 의 `<div class="collapse navbar-collapse" id="navbarMediumish">` div에서 상단 네비게이션을 컨트롤 할 수 있다. 불필요한 메뉴들을 지운후 아래와 같이 ML과 DL 아이템을 추가하도록 하자.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+<......중략......>
+
+<!-- Begin Menu Navigation
+================================================== -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top mediumnavigation nav-down">
+
+<......중략......>
+
+    <div class="collapse navbar-collapse" id="navbarMediumish">
+        <!-- Begin Menu -->
+            <ul class="navbar-nav ml-auto">
+
+                {% if page.url == "/" %}
+                <li class="nav-item active">
+                {% else %}
+                <li class="nav-item">
+                {% endif %}
+	                <a class="nav-link" href="{{ site.baseurl }}/index.html">Home</a>
+                </li>
+							
+								<!--ML/DL메뉴 아이템 추가-->
+								{% if page.url == "/ml" %}
+                <li class="nav-item active">
+                {% else %}
+                <li class="nav-item">
+                {% endif %}
+                <a class="nav-link" href="{{ site.baseurl }}/ml">ML</a>
+                </li>
+
+                {% if page.url == "/dl" %}
+                <li class="nav-item active">
+                {% else %}
+                <li class="nav-item">
+                {% endif %}
+                <a class="nav-link" href="{{ site.baseurl }}/ml">DL</a>
+                </li>
+            </ul>
+        <!-- End Menu -->
+<......후략......>
 ```
 
-Mediumish 테마의 디렉토리에 들어온후 아래와 같이 터미널 명령어를 입력하여 테마를 실행한다
+아래 중괄호 `{ }` 는 liquid tag로 웹개발에서 범용적으로 사용되는 tag 방식이다. `{{ site.baseurl }}` 처럼 별도의 파일내에 변수를 정의해놓고 해당 변수를 liquid tag로 불러오는 방식이다. _config.yml에 `baseurl`항목을 이미 정의해놨고 liquid tag를 통해 _config.yml의 baseurl을 로드한다. 꼭 변수를 불러오는 기능 말고도, 조건문 / 반목문 / 필터링 등 여러 기능들을 활용할 수 있다.
 
-```bash
-# Mediumish 테마 디렉토리 안에서 실행.
-# 테마실행에 필요한 파일들을 설피함.
-bundle install
+> liquid tag에 대한 자세한 정보는 아래 사이트에서 확인하길 바람.
+[https://shopify.github.io/liquid/basics/introduction/](https://shopify.github.io/liquid/basics/introduction/)
 
-# 다운받은 테마를 로컬웹서버로 작동시킴
-bundle exec jekyll serve
+```html
+{% if page.url == "/" %}
+<li class="nav-item active">
+{% else %}
+<li class="nav-item">
+{% endif %}
+<a class="nav-link" href="{{ site.baseurl }}/index.html">Home</a>
+</li>
+<!--ML/DL메뉴 아이템 추가-->
+{% if page.url == "/ml" %}
+<li class="nav-item active">
+{% else %}
+<li class="nav-item">
+{% endif %}
+<a class="nav-link" href="{{ site.baseurl }}/ml.html">ML</a>
+</li>
+
+{% if page.url == "/dl" %}
+<li class="nav-item active">
+{% else %}
+<li class="nav-item">
+{% endif %}
+<a class="nav-link" href="{{ site.baseurl }}/dl.html">DL</a>
+</li>
 ```
 
-브라우저에 [localhost:4000](http://localhost:4000) 를 입력하면 아래와 같은 페이지가 나타난다 404 페이지 오류가 나더라도 당황하지 않고 m 버튼을 눌러 home으로 들어가면 된다.
+위 태그와 코드는 아래 사진처럼 각 메뉴를 클릭할 경우 active된 상태를 짙은 글씨로 표현해주는 기능이다.
 
-![01]({{ site.baseurl }}/assets/images/etc/101_01.png)
+코드를 잠깐 해석해보자면 `{ % if page.url == "/ml" % }`는 현재의 페이지URL이 `baseurl+ "/ml"` 이라면 ML은  
+
+`<li class="nav-item active">` 로 `<li>`태그 `class`를 정의하여 `nav-item active` 클래스에 해당하는 짙은 글씨 css를 적용하고, 아니라면 `<li class="nav-item">`로 `nav-item`의 css를 적용하라는 코드이다. 결과는 아래 사진과 같이 액티브된 경우 짙은 글씨로 표현한다. 
+
+![03]({{ site.baseurl }}/assets/images/etc/102_04.png)
+
+### (2) ml.html, dl.html 파일 추가하기
+
+아래와 같이 default.html로 메뉴바를 추가했지만, `href="{{ site.baseurl }}/ml.html` 에 대한 html파일이 없어 ML / DL 메뉴를 추가해도 에러가 뜰 것이다. 따라서 ml.html과 dl.html을 추가하도록 하자. 
+
+```html
+<...생략...>
+
+<a class="nav-link" href="{{ site.baseurl }}/ml.html">ML</a>
+
+<...생략...>
+```
+
+ml.html은 default.html과 같은 _layout 디렉토리에 아래와 같이 추가한다.
+
+상단`---` 사이에 존재하는 정보를 통해 어떤 layout 디렉토리내 html을 활용하는지, 해당 html파일이 어떤  url로 표시되어야 하는지 설정할 수 있다. 간단하게 title, layout, permalink를 정의해보자. 
+
+```html
+---
+title: "ML"
+layout: default
+permalink: "/ml.html"
+---
+
+<div class="row listrecent">
+{% for category in site.categories %}
+{% if category[0] == "ml" %}
+<div class="section-title col-md-12 mt-4">
+<h2 id="{{ category[0] | replace: " ","-" }}"><span class="text-capitalize">{{ category[0] }}과 관련된 글</span></h2>
+</div>
+
+{% assign pages_list = category[1] %}
+    {% for post in pages_list %}
+        {% if post.title != null %}
+            {% if group == null or group == post.group %}
+                {% include postbox.html %}
+            {% endif %}
+        {% endif %}
+{% endfor %}
+
+{% assign pages_list = nil %}
+{% assign group = nil %}
+
+{% endif %}
+{% endfor %}
+</div>
+```
+
+![04]({{ site.baseurl }}/assets/images/etc/102_03.png)
+
+
+layout 옵션은 어떤 layout내 어떤 html파일을 사용할지이다. default로 설정하면 defualt.html을 사용한다는 의미이다. 필수값이며 없다면 정상적으로 템플릿이 작동하지 않을것이다.
+
+permalink 옵션은 어떤 url로 접근해야하는지에 대해 정의한것으로 default.html에 추가한, `href="{{ site.baseurl }}/ml.html` 과 동일하게 맞춰줘야 작동이 필요하다. 
+
+DL 메뉴 또한 ml과 마찬가지로 아래와같이 신규로 생성해준다.
+
+(liquid tag의 경우 자세한 설명은 liquid tag에 대해 공부하면 쉽게 파악이 가능하여 설명은 생략한다.)
+
+```html
+---
+title: "DL"
+layout: default
+permalink: "/dl.html"
+---
+
+<div class="row listrecent">
+{% for category in site.categories %}
+{% if category[0] == "ml" %}
+<div class="section-title col-md-12 mt-4">
+<h2 id="{{ category[0] | replace: " ","-" }}"><span class="text-capitalize">{{ category[0] }}과 관련된 글</span></h2>
+</div>
+
+{% assign pages_list = category[1] %}
+    {% for post in pages_list %}
+        {% if post.title != null %}
+            {% if group == null or group == post.group %}
+                {% include postbox.html %}
+            {% endif %}
+        {% endif %}
+{% endfor %}
+
+{% assign pages_list = nil %}
+{% assign group = nil %}
+
+{% endif %}
+{% endfor %}
+</div>
+```
+
+### (3) _pages 디렉토리에 ml.md, dl.md 추가하기
+
+_pages 디렉토리에 아래와같이 ml.md와 dl.md를 생성해주자. 해당 템플릿구조상 명시적으로 페이지에 대한 마크다운 파일이 필요하기 때문이다. 
+
+```html
+---
+layout: ml
+title: ML
+permalink: /ml
+---
+```
+
+```html
+---
+layout: dl
+title: DL
+permalink: /dl
+---
+```
+
+### (4) 기타 수정
+
+navigation 메뉴의 이동과 관련없이 사이트 name과 describe는 고정적으로 따라다니는데, home 화면 외에는 불필요한 부분이기 때문에 home화면 이외에는 나타나지 않도록 default.html을 수정하도록 하자.
+
+Site Title 부분은 아래와 같이 수정해주자. 
+
+![05]({{ site.baseurl }}/assets/images/etc/102_05.png)
+
+
+```html
+<!-- Site Title
+================================================== -->
+{% if page.url == "/" %}
+<div class="mainheading">
+    <h1 class="sitetitle">{{ site.name }}</h1>
+    <p class="lead">
+        {{ site.description }}
+    </p>
+</div>
+{% endif %}
+```
+
+메일구독기능의 경우 현재 필요하지 않고, 유용성이 적을것같아 삭제한다. 아래 부분을 default.html파일에서 삭제하면 된다.
+
+```html
+{% if site.mailchimp-list %}
+<!-- Bottom Alert Bar
+================================================== -->
+<div class="alertbar">
+	<div class="container text-center">
+		<span><img src="{{ site.baseurl }}/{{ site.logo }}" alt="{{site.title}}"> &nbsp; Never miss a <b>story</b> from us, subscribe to our newsletter</span>
+        <form action="{{site.mailchimp-list}}" method="post" name="mc-embedded-subscribe-form" class="wj-contact-form validate" target="_blank" novalidate>
+            <div class="mc-field-group">
+            <input type="email" placeholder="Email" name="EMAIL" class="required email" id="mce-EMAIL" autocomplete="on" required>
+            <input type="submit" value="Subscribe" name="subscribe" class="heart">
+            </div>
+        </form>
+	</div>
+</div>
+{% endif %}
+```
+
+메인화면은 Featured와 All Stroies 로 나뉘어 있는데, Featured를 `시리즈 1화모음` 으로, All Stories는 최신글모음 으로 수정하자.  
+
+![06]({{ site.baseurl }}/assets/images/etc/102_06.png)
+
+이 부분은 index.html 파일을 수정하여 해결가능하다. (최상위 디렉토리에 존재) 아래와 같이 Featured 주석부분의 <h2> 태그와 Posts Index 주석부분의 <h2>태그를 수정하자
+
+```html
+<!-- Featured
+================================================== -->
+<section class="featured-posts">
+    <div class="section-title">
+        <h2><span>시리즈1화 모음</span></h2>
+    </div>
+    <div class="row">
+
+<...중략...>
+
+<!-- Posts Index
+================================================== -->
+<section class="recent-posts">
+
+    <div class="section-title">
+
+        <h2><span>최신글 모음</span></h2>
+		</div>
+
+<...후략...>
+```
+
+아래와 같이 잘 변경된것을 확인할수 있다.
+
+![07]({{ site.baseurl }}/assets/images/etc/102_07.png)
