@@ -5,7 +5,7 @@ description: "DS에대한 모든것을 공부하고 남기는곳"
 logo: 'assets/images/tech.png'
 favicon: 
 baseurl: 
-google_analytics: '' #GA ID입력
+google_analytics: 'UA-172453834-1' #GA ID입력
 disqus: 'demowebsite'
 mailchimp-list: '' #mailchimp
 include: ["_pages"]
