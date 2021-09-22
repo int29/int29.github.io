@@ -1,6 +1,6 @@
 ---
 layout: post
-title:  "102. config.yml 과 navigation 수정하고 첫째 글 업로드하기"
+title:  "[깃허브 블로그 02] config.yml 과 navigation 수정하고 첫째 글 업로드하기"
 author: int29
 categories: [ETC]
 tags: [github.io, Web]
