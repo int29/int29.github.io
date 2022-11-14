@@ -86,6 +86,15 @@
                 </li>
 
                 <!--ML/DL메뉴 아이템 추가-->
+                {% if page.url == "/stats" %}
+                <li class="nav-item active">
+                {% else %}
+                <li class="nav-item">
+                {% endif %}
+                <a class="nav-link" href="{{ site.baseurl }}/ml.html">통계학</a>
+                </li>
+
+                <!--ML/DL메뉴 아이템 추가-->
 				{% if page.url == "/ml" %}
                  <li class="nav-item active">
                 {% else %}
