@@ -132,8 +132,8 @@ img {
 /* --- Navbar --- */
 
 .navbar-custom {
-  background-color: {{ site.navbar-col | default: "#EAEAEA" }};
-  border-bottom: 1px solid {{ site.navbar-border-col | default: "#DDDDDD" }};
+  background-color: {{ site.navbar-col | default: "#FFFFFF" }}; /*#EAEAEA*/
+  border-bottom: 1px solid {{ site.navbar-border-col | default: "#FFFFFF" }}; /*#DDDDDD*/
   font-family: 'NEXON Lv2 Gothic';
   {% if site.navbar-img %}
     background-image: url({{ site.navbar-img | relative_url }});
@@ -324,7 +324,7 @@ img {
 .navbar-custom .navbar-nav .nav-link:focus,
 .navbar-custom .navbar-nav .dropdown-menu .dropdown-item:hover,
 .navbar-custom .navbar-nav .dropdown-menu .dropdown-item:focus {
-  color: {{ site.hover-col | default: "#0085A1" }};
+  color: {{ site.hover-col | default: "068FFF" }};
 }
 
 .navbar-custom .avatar-container {
