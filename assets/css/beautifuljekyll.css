@@ -298,7 +298,7 @@ img {
 
 @media (max-width: 1199px) {
   .navbar-custom .navbar-collapse {
-    border-top: 1px solid {{ site.navbar-border-col | default: "#DDDDDD" }};
+    /*border-top: 1px solid {{ site.navbar-border-col | default: "#DDDDDD" }};*/
     margin: 0 -1rem;
   }
 
@@ -311,7 +311,7 @@ img {
   }
 
   .navbar-custom .nav-item.dropdown.show {
-    background: rgba(0, 0, 0, 0.2);
+    background: rgba(0, 0, 0, 0);
   }
 
   .navbar-custom .nav-item.dropdown .dropdown-menu .dropdown-item {
