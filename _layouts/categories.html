@@ -1,0 +1,40 @@
+---
+title: "Categories"
+layout: default
+permalink: "/categories.html"
+---
+
+
+{% for category in site.categories %}
+    <!--nav-bar로 지정된 category만 모여줌(_pages/.md파일의 title을 통해 조정가능-->
+    {% if category[0] == page.title %}
+    {% assign pages_list = category[1] %}
+    <section class="featured-posts">
+        <div class="section-title"><h2><span>{{ category[0] }} 시리즈 첫글 모음</span></h2></div>
+        <div class="row">
+            {% for post in pages_list %}
+                {% if post.featured == true %}
+                    {% include featuredbox.html %}
+                {% endif %}
+            {% endfor %}
+        </div>
+    </section>
+    <section class="featured-posts">
+        <div class="row listrecent">
+            <div class="section-title col-md-12 mt-4">
+                <h2 id="{{ category[0] | replace: " ","-" }}">{{ category[0] }} 최신글</h2>
+            </div>
+
+            {% for post in pages_list %}
+                {% if post.title != null %}
+                    {% if group == null or group == post.group %}
+                        {% include postbox.html %}
+                    {% endif %}
+                {% endif %}
+            {% endfor %}
+            {% assign pages_list = nil %}
+            {% assign group = nil %}
+    {% endif %}
+{% endfor %}
+        </div>
+    </section>
