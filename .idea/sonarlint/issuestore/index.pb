@@ -11,8 +11,6 @@ E
 _layouts/archive.html,7/b/7b0f942d0bd00b54bcbb6945702f72853187019b
 S
 #_includes/adsense-under-header.html,6/7/67eccf2bf4a8c3bde8a156506e7a7fa4ade80cf9
-K
-_pages/categories_format.md,a/c/ac73dc37eb20387d57004bf95972f062b0702983
 B
 _layouts/tags.html,c/7/c76ca511b1e54594c2b0af4f17b6dd5715c010aa
 B
@@ -30,14 +28,8 @@ B
 index.html,f/6/f6013a00b362253c64368d6eebc50ea2131754e2
 H
 _layouts/categories.html,8/9/893c257b0699e22a049ecb9e41605b8e6fd3bc15
-I
-_pages/single_page_nav.md,c/2/c26e709741f9d248611538d9f0a8005748647b0e
->
-_pages/tags.md,1/5/15bde5df0f166f1a3bdb76037223ffe92d5d744b
 <
 _pages/ML.md,3/2/3232b88f39af6ba5de4275bc7951e07650040c58
-?
-_pages/MLOps.md,9/0/9078356beb6265eb295fa0edb5e9fa3b9032c243
 =
 _pages/ETC.md,5/0/507334c77ee6ebbbfb05a0d44868e3daddf3d8c9
 ;
