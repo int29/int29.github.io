@@ -1,5 +1,5 @@
 ---
 layout: categories
-title: ETC
-permalink: /ETC
+title: ML
+permalink: /ML
 ---
