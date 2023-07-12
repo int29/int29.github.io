@@ -1,6 +1,18 @@
-## Ray Tune + (Optuna, Hyperopt)을 활용한 하이퍼파라미터 튜닝
-* INT29
-* 2023-07-10
+---
+layout: post
+title:  "[하이퍼파라미터 튜닝] 01.Optuna를 활용한 하이퍼파라미터 튜닝"
+author: int29
+categories: [ML]
+tags: [ML, Optuna]
+image: "https://images.unsplash.com/photo-1591017403286-fd8493524e1e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDF8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+description: "ML 테스크는 모델을 생성하는데 그치지 않고 더 정확성 높은 모델을 위해 하이퍼파라미터 튜닝과정을 거친다. 이번 시리즈는 Optuna를 통해 하이퍼파라미터를 튜닝하는 법에 대해서 다룬다."
+featured: true
+hidden: false
+sitemap:    
+  changefreq: daily
+  priority : 1.0
+---
+## 
 
 ## Chapter 01. Optuna 살펴보기
 
