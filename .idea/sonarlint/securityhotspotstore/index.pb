@@ -1,14 +1,10 @@
 
 9
 	README.md,8/e/8ec9a00bfd09b3190ac6b22251dbb1aa95a0579d
-B
-_layouts/page.html,8/b/8b421129e621bb2aca5057f6bdb5e5905633134c
 8
 404.html,1/2/12bf52c5b60772bbf201ffb05d6bb178c1bf9a28
 @
 site/_config.yml,a/7/a7760ae0ae7cb779e4b2d53b1ce14b932a2b8863
-E
-_layouts/archive.html,7/b/7b0f942d0bd00b54bcbb6945702f72853187019b
 S
 #_includes/adsense-under-header.html,6/7/67eccf2bf4a8c3bde8a156506e7a7fa4ade80cf9
 B

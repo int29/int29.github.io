@@ -58,3 +58,11 @@ adsense: "disabled"
 lazyimages: "disabled"
 
 exclude: [changelog.md, LICENSE.txt, README.md, Gemfile]
+
+# navbar 등록, _config.yaml에 등록되어 있지 않다면 navbar에 노출되지 않음.
+# 실제 작동하게 하려면 _pages/에 .md를 등록해줘야함
+# 순서도 반영됨
+navbar_list:
+  - ML
+  - Kaggle
+  - ETC
