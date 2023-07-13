@@ -4,6 +4,7 @@ title: Home
 ---
 
 {% if page.url == "/" %}
+
 <!-- Featured
 ================================================== -->
 <section class="featured-posts">
@@ -11,11 +12,11 @@ title: Home
         <h2><span>시리즈1화 모음</span></h2>
     </div>
     <div class="row">
-    {% for post in site.posts %}
+        {% for post in site.posts %}
         {% if post.featured == true %}
-            {% include featuredbox.html %}
+        {% include featuredbox.html %}
         {% endif %}
-    {% endfor %}
+        {% endfor %}
     </div>
 </section>
 {% endif %}
@@ -28,9 +29,9 @@ title: Home
     <div class="section-title"><h2><span>{{ category[0] }} 최신글</span></h2></div>
     <div class="row listrecent">
         {% for post in paginator.posts %}
-            {% if post.categories[0] == section_category %}
-                {% include postbox.html %}
-            {% endif %}
+        {% if post.categories[0] == section_category %}
+        {% include postbox.html %}
+        {% endif %}
         {% endfor %}
     </div>
 </section>
@@ -40,8 +41,8 @@ title: Home
 <!-- Pagination
 ================================================== -->
 <div class="bottompagination">
-<div class="pointerup"><i class="fa fa-caret-up"></i></div>
-<span class="navigation" role="navigation">
+    <div class="pointerup"><i class="fa fa-caret-up"></i></div>
+    <span class="navigation" role="navigation">
     {% include pagination.html %}
 </span>
 </div>

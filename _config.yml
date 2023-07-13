@@ -1,11 +1,10 @@
 # Site
-name: "데이터분석 블로그"
-#title: "데이터분석 블로그"
-#description: "데이터분석 공부하자"
+name: "평범한 데이터분석 블로그"
+
 #favicon: 'assets/images/logo.png'
 baseurl:
-#google_analytics: 'UA-46278016-1'
-#disqus: 'demowebsite'
+google_analytics: 'UA-172453834-1'
+disqus: 'int29-github-io'
 #mailchimp-list: 'https://wowthemes.us11.list-manage.com/subscribe/post?u=8aeb20a530e124561927d3bd8&amp;id=8c3d2d214b'
 include: ["_pages"]
 permalink: /:title/
@@ -13,9 +12,9 @@ permalink: /:title/
 # Authors
 authors:
   sal:
-    name: INT29
-    display_name: INT29
-    #gravatar: e56154546cf4be74e393c62d1ae9f9d4
+    name: FunCools
+    display_name: FunCools
+    gravatar: 'assets/images/avatar2.png'
     #web:
     #description:
 
@@ -26,7 +25,7 @@ plugins:
   - jekyll-feed
   - jekyll-seo-tag
   - jekyll-archives
-    
+
 # Archives
 jekyll-archives:
   enabled:
@@ -34,11 +33,11 @@ jekyll-archives:
   layout: archive
   permalinks:
     category: '/category/:name/'
-    
-# Pagination 
+
+# Pagination
 paginate: 10
 paginate_path: /page:num/
-    
+
 # Other
 markdown: kramdown
 
@@ -56,6 +55,11 @@ adsense: "disabled"
 
 # Lazy Images ("enabled" or "disabled")
 lazyimages: "disabled"
+
+
+
+
+
 
 exclude: [changelog.md, LICENSE.txt, README.md, Gemfile]
 

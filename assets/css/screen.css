@@ -1,12 +1,28 @@
-/* 
+@import url(//fonts.googleapis.com/earlyaccess/nanumgothic.css);
+.nanumgothic * {
+    font-family: 'Nanum Gothic', sans-serif;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR&display=swap');
+
+@font-face {
+    font-family: 'D2Coding';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_three@1.0/D2Coding.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+
+
+/*
 Template Name: Mediumish 
 Copyright: Sal, WowThemes.net, https://www.wowthemes.net 
 License: https://www.wowthemes.net/freebies-license/ 
 */
 @media screen and (min-width:1500px) {
     html { font-size:18px; } /* Increase the font size on higher resolutions */
-    .container {max-width:80%;}
+    .container {max-width:90%;}
 }
+
 .mainheading {
     padding: 1rem 0rem;
 }
@@ -67,7 +83,7 @@ section.recent-posts {
     border-bottom: 1px solid rgba(0, 0, 0, .125);
     margin-bottom: 25px;
     font-weight: 700;
-    font-size: 1.4rem;
+    font-size: 1.3rem;
     margin-bottom: 27px;
 }
 
@@ -142,7 +158,7 @@ section.recent-posts {
 
 .listfeaturedtag h2.card-title,
 .listrecent h2.card-title {
-    font-size: 1.3rem;
+    font-size: 1.0rem;
     font-weight: 700;
     line-height: 1.25;
 }
@@ -150,7 +166,7 @@ section.recent-posts {
 .listfeaturedtag h4.card-text,
 .listrecent h4.card-text {
     color: rgba(0, 0, 0, .44);
-    font-size: 0.95rem;
+    font-size: 0.90rem;
     line-height: 1.6;
     font-weight: 400;
 }
@@ -305,12 +321,13 @@ span.post-read-more a:hover {
 }
 
 .mainheading h1.sitetitle {
-    font-family: Righteous;
+    font-family: 'Noto Sans KR', sans-serif;
 }
 
 .mainheading h1.posttitle {
     font-weight: 700;
     margin-bottom: 1rem;
+    font-size: 2em;
 }
 
 .footer {
@@ -330,8 +347,8 @@ span.post-read-more a:hover {
 }
 
 .article-post {
-    font-family: Merriweather;
-    font-size: 1.1rem;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 1rem;
     line-height: 1.84;
     color: rgba(0, 0, 0, .8);
 }
@@ -685,7 +702,7 @@ h3,
 h4,
 h5,
 h6 {
-    font-family: -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-family: 'Noto Sans KR', sans-serif;
 }
 
 .article-post .h1,
@@ -711,7 +728,7 @@ h6 {
 }
 
 .layout-page .article-post {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    font-family: 'Noto Sans KR', sans-serif;
     font-size: 1rem;
 }
 
@@ -874,7 +891,7 @@ iframe {
     line-height: 1;
     padding: 2px 3px;
     width: 150px;
-    font-family: Arial;
+    font-family: 'Noto Sans KR', sans-serif;
     text-align: center;
     border-radius: 3px;
     transition: all .4s;
