@@ -1,7 +1,6 @@
 # Site
-name: "데이터분석 블로그"
-#title: "데이터분석 블로그"
-#description: "데이터분석 공부하자"
+name: "평범한 데이터분석 블로그"
+
 #favicon: 'assets/images/logo.png'
 baseurl:
 #google_analytics: 'UA-46278016-1'
@@ -13,9 +12,9 @@ permalink: /:title/
 # Authors
 authors:
   sal:
-    name: INT29
-    display_name: INT29
-    #gravatar: e56154546cf4be74e393c62d1ae9f9d4
+    name: int29
+    display_name: int29
+    gravatar: './asset/images/avatar2.png'
     #web:
     #description:
 
@@ -26,7 +25,7 @@ plugins:
   - jekyll-feed
   - jekyll-seo-tag
   - jekyll-archives
-    
+
 # Archives
 jekyll-archives:
   enabled:
@@ -34,11 +33,11 @@ jekyll-archives:
   layout: archive
   permalinks:
     category: '/category/:name/'
-    
-# Pagination 
+
+# Pagination
 paginate: 10
 paginate_path: /page:num/
-    
+
 # Other
 markdown: kramdown
 
