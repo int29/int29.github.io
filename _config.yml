@@ -12,9 +12,15 @@ permalink: /:title/
 # Authors
 authors:
   sal:
+<<<<<<< HEAD
     name: FunCools
     display_name: FunCools
     gravatar: 'assets/images/avatar2.png'
+=======
+    name: int29
+    display_name: int29
+    gravatar: './asset/images/avatar2.png'
+>>>>>>> origin/master
     #web:
     #description:
 
