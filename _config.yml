@@ -1,26 +1,17 @@
 # Site
 name: "평범한 데이터분석 블로그"
-
-#favicon: 'assets/images/logo.png'
 baseurl:
 google_analytics: 'UA-172453834-1'
 disqus: 'int29-github-io'
-#mailchimp-list: 'https://wowthemes.us11.list-manage.com/subscribe/post?u=8aeb20a530e124561927d3bd8&amp;id=8c3d2d214b'
 include: ["_pages"]
 permalink: /:title/
 
 # Authors
 authors:
   sal:
-<<<<<<< HEAD
-    name: FunCools
-    display_name: FunCools
-    gravatar: 'assets/images/avatar2.png'
-=======
     name: int29
     display_name: int29
     gravatar: './asset/images/avatar2.png'
->>>>>>> origin/master
     #web:
     #description:
 

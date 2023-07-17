@@ -1,31 +1,11 @@
-@import url(//fonts.googleapis.com/earlyaccess/nanumgothic.css);
-<<<<<<< HEAD
-=======
-
->>>>>>> origin/master
-.nanumgothic * {
-    font-family: 'Nanum Gothic', sans-serif;
-}
-
-<<<<<<< HEAD
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR&display=swap');
 
 @font-face {
     font-family: 'D2Coding';
     src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_three@1.0/D2Coding.woff') format('woff');
-=======
-@font-face {
-    font-family: 'NEXON Lv1 Gothic OTF';
-    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-04@2.1/NEXON Lv1 Gothic OTF.woff') format('woff');
->>>>>>> origin/master
     font-weight: normal;
     font-style: normal;
 }
-
-<<<<<<< HEAD
-
-=======
->>>>>>> origin/master
 /*
 Template Name: Mediumish 
 Copyright: Sal, WowThemes.net, https://www.wowthemes.net 
@@ -56,7 +36,7 @@ pre {
     border: #E3EDF3 1px solid;
     width: 100%;
     padding: 7px;
-    font-family: 'NEXON Lv1 Gothic OTF';
+    font-family: 'D2Coding';
     font-size: .9rem;
     white-space: pre;
     overflow: auto;
@@ -334,11 +314,7 @@ span.post-read-more a:hover {
 }
 
 .mainheading h1.sitetitle {
-<<<<<<< HEAD
     font-family: 'Noto Sans KR', sans-serif;
-=======
-    font-family: 'NEXON Lv1 Gothic OTF';
->>>>>>> origin/master
 }
 
 .mainheading h1.posttitle {
@@ -364,13 +340,8 @@ span.post-read-more a:hover {
 }
 
 .article-post {
-<<<<<<< HEAD
     font-family: 'Noto Sans KR', sans-serif;
     font-size: 1rem;
-=======
-    font-family: 'NEXON Lv1 Gothic OTF';
-    font-size: 1.1rem;
->>>>>>> origin/master
     line-height: 1.84;
     color: rgba(0, 0, 0, .8);
 }
@@ -724,11 +695,7 @@ h3,
 h4,
 h5,
 h6 {
-<<<<<<< HEAD
     font-family: 'Noto Sans KR', sans-serif;
-=======
-    font-family: 'NEXON Lv1 Gothic OTF';
->>>>>>> origin/master
 }
 
 .article-post .h1,
@@ -754,11 +721,7 @@ h6 {
 }
 
 .layout-page .article-post {
-<<<<<<< HEAD
     font-family: 'Noto Sans KR', sans-serif;
-=======
-    font-family: 'NEXON Lv1 Gothic OTF';
->>>>>>> origin/master
     font-size: 1rem;
 }
 
@@ -921,11 +884,7 @@ iframe {
     line-height: 1;
     padding: 2px 3px;
     width: 150px;
-<<<<<<< HEAD
     font-family: 'Noto Sans KR', sans-serif;
-=======
-    font-family: 'NEXON Lv1 Gothic OTF';
->>>>>>> origin/master
     text-align: center;
     border-radius: 3px;
     transition: all .4s;
