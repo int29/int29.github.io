@@ -1,7 +1,11 @@
 {% assign category = post.categories.first %}
 <div class="entry{% if post.categories contains 'Projects' %} project{% endif %}">
   <a class="text-dark" href="{{ post.url | relative_url }}">
-    <small>{{ site.category_labels[category] | default: category | escape }}{% if category == 'ML' and include.compact != true %} / {{ post.tags.last | escape }}{% endif %}</small>
+    <small>{{ site.category_labels[category] | default: category | escape }}{% if post.kind and include.compact != true %}
+      {% assign topic = site.navbar_list | where: 'category', category | first %}
+      {% assign subtype = topic.children | where: 'kind', post.kind | first %}
+      {% if subtype %} / {{ subtype.title | escape }}{% endif %}
+    {% endif %}</small>
     <time datetime="{{ post.date | date: '%F' }}">{{ post.date | date: '%Y.%m.%d' }}</time>
     <strong>{% if include.compact %}{{ post.list_title | default: post.log_title | default: post.title | escape }}{% else %}{{ post.title | replace: '[Spaceship-titanic] ', 'Spaceship Titanic · ' | replace: '[github.io] ', 'GitHub Pages · ' | replace: '[optuna] ', '' | escape }}{% endif %}</strong>
     {% if post.categories contains 'Projects' %}

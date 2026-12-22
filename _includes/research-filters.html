@@ -1,0 +1,24 @@
+{% assign articles = site.posts | where: 'section_key', 'blog' | where_exp: 'article', 'article.hidden != true' %}
+<h1>논문&amp;기술</h1>
+<nav class="filters research-fields" aria-label="분야">
+  <a href="{{ site.posts_path | relative_url }}"{% unless page.category %} aria-current="page"{% endunless %}>전체 <span>{{ articles.size }}</span></a>
+  {% for item in site.category_urls %}
+    {% assign key = item[0] %}
+    {% if key == 'Projects' %}{% continue %}{% endif %}
+    {% assign matches = articles | where_exp: 'article', 'article.categories contains key' %}
+    <a href="{{ item[1] | relative_url }}"{% if page.category == key %} aria-current="{% if page.kind %}location{% else %}page{% endif %}"{% endif %}>{{ site.category_labels[key] | escape }} <span>{{ matches.size }}</span></a>
+    {% if page.category == key %}{% assign field_posts = matches %}{% endif %}
+  {% endfor %}
+</nav>
+{% if page.category %}
+  {% assign field = site.navbar_list | where: 'category', page.category | first %}
+  {% if field.children %}
+    <nav class="research-kinds" aria-label="{{ page.category | escape }} 글 유형">
+      <a href="{{ field.url | relative_url }}"{% unless page.kind %} aria-current="page"{% endunless %}>전체</a>
+      {% for child in field.children %}
+        {% assign subset = field_posts | where: 'kind', child.kind %}
+        <a href="{{ child.url | relative_url }}"{% if page.kind == child.kind %} aria-current="page"{% endif %}>{{ child.title | escape }} <span>{{ subset.size }}</span></a>
+      {% endfor %}
+    </nav>
+  {% endif %}
+{% endif %}

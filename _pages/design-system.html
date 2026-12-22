@@ -34,7 +34,7 @@ sitemap: false
   <section>
     <h2>글자 크기</h2>
     {% assign sizes = "hero,title,section,entry,body,ui,meta" | split: "," %}
-    {% assign samples = "Engineer,기술 블로그,프로젝트,데이터 탐색하기,승객의 출발지별 전송 비율을 비교합니다.,전체 글 보기,2024.08.10" | split: "," %}
+    {% assign samples = "Engineer,논문&amp;기술,프로젝트,데이터 탐색하기,승객의 출발지별 전송 비율을 비교합니다.,전체 글 보기,2024.08.10" | split: "," %}
     {% for size in sizes %}
       <div class="spec-line">
         <code data-value="--text-{{ size }}">--text-{{ size }}</code>

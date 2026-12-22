@@ -1,22 +1,13 @@
 ---
 layout: default
-title: 기술 블로그
+title: 논문&기술
 ---
 <section class="archive">
-  <h1>기술 블로그</h1>
-  <nav class="filters" aria-label="주제 선택">
-    {% for item in site.category_urls %}
-      {% assign key = item[0] %}
-      {% assign public_posts = site.categories[key] | where: 'section_key', 'blog' | where_exp: 'item', 'item.hidden != true' %}
-      {% if public_posts.size > 0 %}
-        <a href="{{ item[1] | relative_url }}">{{ site.category_labels[key] }}</a>
-      {% endif %}
-    {% endfor %}
-  </nav>
+  {% include research-filters.html %}
   {% for post in paginator.posts %}
     {% unless post.hidden %}{% include postbox.html %}{% endunless %}
   {% else %}
-    <p>아직 등록된 기술 글이 없습니다.</p>
+    <p>아직 등록된 글이 없습니다.</p>
   {% endfor %}
   <nav aria-label="전체 글 페이지">{% include pagination.html %}</nav>
 </section>

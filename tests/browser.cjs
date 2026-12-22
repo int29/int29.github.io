@@ -87,7 +87,7 @@ const server = http.createServer((req, res) => {
     } else {
       assert.equal(await pager.count(), 0);
     }
-    const projectsURL = await page.locator('#navbarMediumish > li > a').first().evaluate(a => a.href);
+    const projectsURL = await page.locator('#nav-projects .nav-all').first().evaluate(a => a.href);
     assert.equal(await page.locator('.featured-posts .heading a').evaluate(a => a.href), projectsURL);
     await page.goto(projectsURL);
     assert.deepEqual(await page.locator('.project-detail').evaluateAll(panels => panels.map(panel => location.href + '#' + panel.id)), urls);
@@ -171,40 +171,15 @@ const server = http.createServer((req, res) => {
       await page.goto(origin + baseurl + '/');
 
     }
-    // Dropdowns support click, keyboard navigation, outside click and child links.
-    const firstMenu = page.locator('.mediumnavigation .nav-item.dropdown').first();
-    const toggle = firstMenu.locator('button.dropdown-toggle');
-    assert.equal(await page.locator('#site-search, #search-query, #search-results-modal, script[src*="search.js"]').count(),0);
-    await toggle.focus();
-    await toggle.press('ArrowUp');
-    assert(await firstMenu.locator('.dropdown-item').last().evaluate(el => el === document.activeElement));
-    assert.equal(await firstMenu.locator('.dropdown-item:not(.all-posts) span').filter({hasText: /^0편$/}).count(), 0);
-    await page.keyboard.press('Home');
-    assert(await firstMenu.locator('.dropdown-item').first().evaluate(el => el === document.activeElement));
-    await page.keyboard.press('End');
-    assert(await firstMenu.locator('.dropdown-item').last().evaluate(el => el === document.activeElement));
-    await toggle.focus();
-    await toggle.press('ArrowDown');
-    assert(await firstMenu.locator('.dropdown-item').first().evaluate(element => element === document.activeElement));
+    const triggers = page.locator('#navbarMediumish summary');
+    await triggers.first().click();
+    assert.deepEqual(await page.locator('#nav-projects a:not(.nav-all)').evaluateAll(as=>as.map(a=>a.href)), urls);
+    await triggers.last().click();
+    assert.equal(await page.locator('#navbarMediumish details[open]').count(), 1);
+    assert.equal(await page.locator('.nav-fields a').count(), 15);
     await page.keyboard.press('Escape');
-    assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
-    assert(await toggle.evaluate(element => element === document.activeElement));
-    await toggle.click();
-    await page.locator('#topics').evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)));
-    await page.screenshot({ path: path.join(artifacts, 'navigation-desktop.png') });
-    await page.locator('main').click({ position: { x: 10, y: 100 } });
-    assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
-    await toggle.click();
-    const childLink = firstMenu.locator('.dropdown-item').last();
-    const childHref = await childLink.getAttribute('href');
-    await childLink.click();
-    await page.waitForURL(origin + childHref);
-    if(childHref !== baseurl+'/posts/') {
-      assert.equal(await firstMenu.locator('.dropdown-item.active').count(), 1);
-      assert(await firstMenu.evaluate(element => element.classList.contains('active')));
-    }
-    await page.goto(origin + baseurl + '/', { waitUntil: 'networkidle' });
-
+    assert.equal(await page.locator('#navbarMediumish details[open]').count(), 0);
+    assert.deepEqual(await page.locator('#navbarMediumish summary').allTextContents(), ['프로젝트','논문&기술']);
     if (urls.length) {
       const more = page.locator('.featured-posts a:is(.space, .text-dark)').first();
       const href = await more.getAttribute('href');
@@ -236,7 +211,7 @@ const server = http.createServer((req, res) => {
       const next = page.locator('.pagination a').filter({hasText:'다음'});
       blogURL = await next.count() ? await next.evaluate(a=>a.href) : null;
     }
-    assert.equal(await page.locator('#topics .all-posts span').textContent(), blogPosts.size+'편');
+    assert.equal(await page.locator('.research-fields a:first-child span').textContent(), String(blogPosts.size));
     for(const route of ['/', '/tags','/Kaggle','/ML']) {
       await page.goto(origin + baseurl + route);
       const links = await page.locator('main .entry a').evaluateAll(nodes=>nodes.map(a=>a.href));
@@ -265,40 +240,33 @@ const server = http.createServer((req, res) => {
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.screenshot({ path: path.join(artifacts, 'home-mobile'+suffix+'.png'), fullPage: true });
     for (const target of [new URL(projectsURL).pathname.slice(baseurl.length), '/posts/']) {
-      const link = page.locator('#navbarMediumish > li > a[href="' + baseurl + target + '"]');
-      await link.click();
+      const menu = page.locator('#navbarMediumish details').nth(target === '/posts/' ? 1 : 0);
+      await menu.locator('summary').click();
+      assert(await menu.locator('.nav-panel').isVisible());
+      await menu.locator('.nav-all').click();
       await page.waitForURL(origin + baseurl + target);
-      assert.equal(await link.getAttribute('aria-current'), 'page');
-      assert.equal(await page.locator('#navbarMediumish > li > [aria-current]').count(), 1);
+      assert.equal(await menu.locator('summary').getAttribute('aria-current'), 'location');
     }
-    await toggle.click();
-    assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
-    await page.evaluate(() => window.scrollTo(0, 300));
-    const panelFits = () => page.locator('#topics').evaluate(el => {
-      const bounds = el.getBoundingClientRect();
-      return bounds.width > 0 && bounds.left >= 0 && bounds.right <= innerWidth && bounds.bottom <= innerHeight;
-    });
-    assert(await panelFits());
-
-    assert.equal(await page.locator('.mediumnavigation').evaluate(element => element.getBoundingClientRect().top), 0);
+    await page.locator('.research-fields a[href="' + baseurl + '/ML"]').click();
+    await page.locator('.research-kinds a[href$="/ml/papers/"]').click();
+    assert.equal(await page.locator('.research-kinds [aria-current]').innerText().then(t=>t.startsWith('논문 리뷰')), true);
+    assert.equal(await page.locator('#navbarMediumish [aria-current]').innerText(), '논문&기술');
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.screenshot({ path: path.join(artifacts, 'navigation-mobile.png') });
-    await toggle.click();
-    assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
-    assert.equal(await page.locator('#site-search').count(), 0);
+    await page.locator('.research-fields a').first().click();
+    await page.waitForURL(origin + baseurl + '/posts/');
+    assert.equal(await page.locator('#site-search, #topics').count(), 0);
 
     await page.goto(origin + baseurl + '/design-system/');
     for (const width of [320, 390, 768, 1440]) {
       await page.setViewportSize({width, height: 900});
-      await toggle.click();
-      assert(await panelFits(), 'Topic menu overflow at ' + width);
-      await page.keyboard.press('Escape');
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Guide overflow at ' + width);
       assert(await page.locator('.guide .primary').evaluate(button =>
         getComputedStyle(button).backgroundColor === getComputedStyle(document.querySelector('.guide h1')).color));
     }
     await page.screenshot({ path: path.join(artifacts, 'design-system.png'), fullPage: true });
     assert.deepEqual(errors, []);
-    console.log('Browser checks passed: dropdowns, keyboard controls, active links, separate project and blog archives, pagination and mobile menu.');
+    console.log('Browser checks passed: category filters, active links, separate project and blog archives, pagination and mobile menu.');
   } finally {
     await browser.close();
   }

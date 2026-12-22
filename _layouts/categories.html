@@ -20,13 +20,17 @@ layout: default
     {% assign category_posts = category_posts | where: 'kind', page.kind %}
 {% endif %}
 <div class="archive">
-  <h1>{{ page.title | escape }}</h1>
+  {% if group_key == 'blog' %}
+    {% include research-filters.html %}
+  {% else %}
+    <h1>{{ page.title | escape }}</h1>
+  {% endif %}
   <section class="recent-posts">
     {% for post in category_posts %}
       {% include postbox.html %}
     {% else %}
       <p>아직 등록된 글이 없습니다.</p>
-            {% if group_key == 'projects' %}<a href="{{ '/projects/' | relative_url }}">프로젝트 목록</a>
+      {% if group_key == 'projects' %}<a href="{{ '/projects/' | relative_url }}">프로젝트 목록</a>
       {% else %}<a href="{{ site.posts_path | relative_url }}">전체 글 보기</a>{% endif %}
     {% endfor %}
   </section>

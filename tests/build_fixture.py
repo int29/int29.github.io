@@ -77,7 +77,7 @@ with tempfile.TemporaryDirectory(prefix="int29-jekyll-regression-") as temporary
     output = source / "_site"
     assert not (output / 'assets/search.json').exists()
     assert 'hidden-search-canary' not in (output / 'ML.html').read_text()
-    assert 'review-dev' not in (output / 'projects/dev/index.html').read_text()
+    assert 'review-dev' not in (output / 'projects/dev/index.html').read_text().split('<main', 1)[1]
     assert (output / 'posts/page3/index.html').is_file()
     assert '/preview/review-special/' in (output / 'ml/papers/index.html').read_text()
     assert '/preview/review-special/' not in (output / 'ml/practice/index.html').read_text()
@@ -89,6 +89,15 @@ with tempfile.TemporaryDirectory(prefix="int29-jekyll-regression-") as temporary
     # The browser also checks page 3 -> page 1 under the project prefix.
     subprocess.run([os.environ.get('NODE_BINARY', 'node'), str(repo / 'tests/browser.cjs'), str(output), '/preview'], check=True)
     if args.demo:
+        (source / 'fixture.yml').write_text('paginate: 10\nbaseurl: /preview\n')
+        for n, (category, kind, title) in enumerate([
+            ('ML', 'concept', '편향과 분산은 왜 함께 줄이기 어려울까'),
+            ('DL', 'paper', 'ResNet 논문 읽기 — 잔차 연결의 역할'),
+            ('ML', 'paper', 'XGBoost 논문으로 이해하는 트리 부스팅'),
+            ('LLM', 'concept', 'KV 캐시는 무엇을 저장할까'),
+        ]):
+            (posts / f'2024-07-0{n+1}-fixture-blog-{n}.md').write_text(
+                f'---\ntitle: {title}\ncategories: [{category}]\nkind: {kind}\n---\n')
         if args.examples:
             # Only the local demo gets the long-form article study.
             study = args.examples / 'article'

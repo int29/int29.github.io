@@ -1,38 +1,44 @@
-{% assign project_page = site.pages | where: 'menu_key', 'projects' | first %}
+{% include portfolio.html %}
 {% assign section = '' %}
 {% if page.url == project_page.url or page.section_key == 'projects' or page.category == project_page.project_category %}
   {% assign section = 'projects' %}
 {% elsif page.category %}
-  {% assign section = 'topics' %}
+  {% assign section = 'blog' %}
 {% elsif page.section_key == 'blog' or paginator or page.url == site.posts_path or page.layout == 'tags' %}
   {% assign section = 'blog' %}
 {% endif %}
 <ul id="navbarMediumish">
-  <li><a href="{{ project_page.url | relative_url }}"{% if page.url == project_page.url %} aria-current="page"{% elsif section == 'projects' %} aria-current="location"{% endif %}>{{ project_page.title | escape }}</a></li>
-  <li><a href="{{ site.posts_path | relative_url }}"{% if page.url == site.posts_path %} aria-current="page"{% elsif section == 'blog' %} aria-current="location"{% endif %}>기술 블로그</a></li>
-  <li class="nav-item dropdown{% if section == 'topics' %} active{% endif %}">
-    <button class="dropdown-toggle" aria-controls="topics" aria-expanded="false"{% if section == 'topics' %} aria-current="location"{% endif %}>주제별 글</button>
-    <div id="topics" hidden>
-      {% assign visible_posts = site.posts | where: 'section_key', 'blog' | where_exp: 'item', 'item.hidden != true' %}
-      <a class="dropdown-item all-posts" href="{{ site.posts_path | relative_url }}">전체 글<span>{{ visible_posts.size }}편</span></a>
-      {% for item in site.category_urls %}
-        {% assign key = item[0] %}
-        {% assign articles = visible_posts | where_exp: 'article', 'article.categories contains key' %}
-        {% if articles.size > 0 %}
-          <a class="dropdown-item{% if page.url == item[1] %} active{% endif %}" href="{{ item[1] | relative_url }}"{% if page.url == item[1] %} aria-current="page"{% endif %}>
-            {{ site.category_labels[key] | default: key | escape }}<span>{{ articles.size }}편</span>
-          </a>
-          {% assign group = site.navbar_list | where: 'category', key | first %}
-          {% for child in group.children %}
-            {% assign subset = articles | where: 'kind', child.kind %}
-            {% if subset.size > 0 and subset.size < articles.size %}
-              <a class="dropdown-item subtopic{% if page.url == child.url %} active{% endif %}" href="{{ child.url | relative_url }}"{% if page.url == child.url %} aria-current="page"{% endif %}>
-                {{ child.title | escape }}<span>{{ subset.size }}편</span>
-              </a>
-            {% endif %}
+  <li>
+    <details name="site-nav">
+      <summary{% if section == 'projects' %} aria-current="location"{% endif %}>{{ project_page.title | escape }}</summary>
+      <div class="nav-panel" id="nav-projects">
+        <a class="nav-all" href="{{ project_page.url | relative_url }}">전체 프로젝트 <span>{{ portfolio.size }}</span></a>
+        {% for item in portfolio %}
+          {% assign key = item.project_id | default: item.slug %}
+          <a href="{{ project_page.url | relative_url }}#project-{{ key | uri_escape }}">{{ item.project_title | default: item.title | escape }}</a>
+        {% endfor %}
+      </div>
+    </details>
+  </li>
+  <li>
+    <details name="site-nav">
+      <summary{% if section == 'blog' %} aria-current="location"{% endif %}>논문&amp;기술</summary>
+      <div class="nav-panel" id="nav-research">
+        <a class="nav-all" href="{{ site.posts_path | relative_url }}">전체 글 <span aria-hidden="true">→</span></a>
+        <div class="nav-fields">
+          {% for item in site.category_urls %}
+            {% assign key = item[0] %}
+            {% if key == 'Projects' %}{% continue %}{% endif %}
+            {% assign field = site.navbar_list | where: 'category', key | first %}
+            <div>
+              <a href="{{ item[1] | relative_url }}">{{ site.category_labels[key] | escape }}</a>
+              {% for child in field.children %}
+                <a href="{{ child.url | relative_url }}">{{ child.title | escape }}</a>
+              {% endfor %}
+            </div>
           {% endfor %}
-        {% endif %}
-      {% endfor %}
-    </div>
+        </div>
+      </div>
+    </details>
   </li>
 </ul>
