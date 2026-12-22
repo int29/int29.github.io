@@ -28,7 +28,7 @@ with tempfile.TemporaryDirectory(prefix="int29-jekyll-regression-") as temporary
     # Regression cases are created only inside the temporary fixture.
     for n in range(4):
         (posts / f'2024-07-0{n+1}-fixture-blog-{n}.md').write_text(
-            f'---\ntitle: Fixture {n}\ncategories: [ML]\n---\n', encoding='utf-8')
+            f'---\ntitle: Fixture {n}\ncategories: [ML, 데이터분석]\n---\n', encoding='utf-8')
     (posts / '2024-07-05-fixture-project.md').write_text(
         '---\ntitle: Fixture project\nproject_id: fixture-project\nproject_title: Fixture project\ncategories: [Kaggle]\n---\n', encoding='utf-8')
     for n in range(2):
@@ -39,7 +39,7 @@ with tempfile.TemporaryDirectory(prefix="int29-jekyll-regression-") as temporary
         '직렬화 확인: \\frac{a}{b}, "quotes", C:\\users\\blog\n', encoding="utf-8"
     )
     (posts / "2024-08-12-review-hidden.md").write_text(
-        '---\ntitle: hidden-search-canary\ncategories: [ML]\nhidden: true\n---\n'
+        '---\ntitle: hidden-search-canary\ncategories: [ML, DL]\nkind: concept\nhidden: true\n---\n'
         'hidden-search-canary\n', encoding="utf-8"
     )
     (posts / "2024-08-13-review-dev.md").write_text(
@@ -75,6 +75,9 @@ with tempfile.TemporaryDirectory(prefix="int29-jekyll-regression-") as temporary
                    'jekyll', 'sh', '-c', 'bundle install && ' + ' '.join(build)]
         subprocess.run(command, check=True)
     output = source / "_site"
+    menu = (output / 'posts/index.html').read_text().split('id="nav-research"')[1].split('</details>')[0]
+    assert '데이터분석' in menu and '딥러닝' not in menu and 'Kaggle' not in menu
+    assert 'Fixture 0' in (output / 'posts/category' / '데이터분석'.encode().hex() / 'index.html').read_text()
     assert not (output / 'assets/search.json').exists()
     assert 'hidden-search-canary' not in (output / 'ML.html').read_text()
     assert 'review-dev' not in (output / 'projects/dev/index.html').read_text().split('<main', 1)[1]

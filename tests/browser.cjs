@@ -176,7 +176,11 @@ const server = http.createServer((req, res) => {
     assert.deepEqual(await page.locator('#nav-projects a:not(.nav-all)').evaluateAll(as=>as.map(a=>a.href)), urls);
     await triggers.last().click();
     assert.equal(await page.locator('#navbarMediumish details[open]').count(), 1);
-    assert.equal(await page.locator('.nav-fields a').count(), 15);
+    if (baseurl === '/preview') {
+      const links = await page.locator('.nav-fields a').evaluateAll(nodes=>nodes.map(a=>a.pathname));
+      assert(links.includes('/preview/ml/papers/'));
+      assert(!links.includes('/preview/Kaggle') && !links.includes('/preview/ml/concepts/'));
+    }
     await page.keyboard.press('Escape');
     assert.equal(await page.locator('#navbarMediumish details[open]').count(), 0);
     assert.deepEqual(await page.locator('#navbarMediumish summary').allTextContents(), ['프로젝트','논문&기술']);
@@ -247,9 +251,19 @@ const server = http.createServer((req, res) => {
       await page.waitForURL(origin + baseurl + target);
       assert.equal(await menu.locator('summary').getAttribute('aria-current'), 'location');
     }
-    await page.locator('.research-fields a[href="' + baseurl + '/ML"]').click();
-    await page.locator('.research-kinds a[href$="/ml/papers/"]').click();
-    assert.equal(await page.locator('.research-kinds [aria-current]').innerText().then(t=>t.startsWith('논문 리뷰')), true);
+    const fields = page.locator('.research-fields a:not(:first-child)');
+    const paths = links => links.evaluateAll(nodes=>nodes.map(a=>a.href));
+    assert.deepEqual(await paths(fields), await paths(page.locator('.nav-fields div > a:first-child')));
+    if (!blogPosts.size) assert.equal(await page.locator('.nav-fields a').count(), 0);
+    if (await fields.count()) {
+      await fields.first().click();
+      const kinds = page.locator('.research-kinds a:not(:first-child)');
+      if (await kinds.count()) {
+        await kinds.first().click();
+        assert(await page.locator('.research-kinds [aria-current]').count());
+      }
+      assert(await page.locator('main .entry').count());
+    }
     assert.equal(await page.locator('#navbarMediumish [aria-current]').innerText(), '논문&기술');
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.screenshot({ path: path.join(artifacts, 'navigation-mobile.png') });

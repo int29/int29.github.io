@@ -147,7 +147,7 @@ log_branch: true
 프로젝트에서 겪은 문제와 구현·실험 과정은 해당 프로젝트에 기록합니다.
 논문&기술에는 프로젝트와 독립적으로 읽을 수 있는 논문 리뷰와 이론, 개념 실습을 올립니다.
 전체는 모든 분야의 공개 글을 최신순으로 한 번씩 보여줍니다.
-분야는 `category_urls` 순서로 표시하며 Projects는 제외합니다.
+상단 메뉴와 목록에는 공개 글이 있는 분야와 유형만 표시합니다. 새 분야는 글의 `categories`에 추가하면 목록 페이지가 자동 생성됩니다. 기존 분야는 `category_urls`의 주소와 순서를 유지합니다.
 분야별 전체에는 유형이 없는 글도 포함되며 하위 유형은 `navbar_list`의 `children`으로 설정합니다.
 
 글의 `categories`로 주제를, `kind`로 글의 성격을 지정합니다.
@@ -168,43 +168,21 @@ tags: [Transformer, Attention]
 ---
 ```
 
-기존 글은 `kind`를 생략하면 `practice`로 분류됩니다.
-프로젝트·개발의 하위 메뉴는 `categories`만으로 구분하므로 `kind`는 선택입니다.
-기술 이름(Optuna, RAG, LoRA 등)은 태그나 시리즈로 묶고 메뉴를 늘리지 않아도 됩니다.
-빈 분류 페이지에는 등록된 글이 없다는 안내가 표시됩니다.
+글에서 `kind`를 생략하면 기본값인 `practice`로 분류됩니다.
+프로젝트 기록과 숨긴 글은 분야와 유형 집계에서 제외합니다.
+마지막 공개 글이 사라지면 해당 분류도 메뉴에서 사라집니다.
 기존 `/ML`, `/Kaggle`, `/ETC`와 개별 글 주소는 유지합니다.
 
-메뉴 이름·순서·링크는 `_config.yml`의 `navbar_list`에서 수정합니다.
-`children`이 있으면 하위 메뉴가 되고, 부모에 `url`을 지정하면 첫 항목에 전체 글 링크가 생깁니다.
-기존처럼 `- ML`만 적는 단일 메뉴도 사용할 수 있습니다.
+새 분야나 유형을 추가할 때는 글에 아래처럼 지정하면 됩니다.
 
 ```yaml
-navbar_list:
-  - title: ML
-    url: /ML
-    category: ML
-    children:
-      - title: 논문 리뷰
-        url: /ml/papers/
-        category: ML
-        kind: paper
+categories: [데이터분석]
+kind: concept
 ```
 
-새 분류를 추가할 때는 링크에 해당하는 페이지도 `_pages/`에 만듭니다.
-
-```yaml
----
-layout: categories
-title: "머신러닝 · 논문 리뷰"
-category: ML
-kind: paper
-nav_section: ML
-permalink: /ml/papers/
----
-```
-
-`category`와 `kind`가 목록을 필터링하고 `nav_section`은 선택된 상위 메뉴를 표시합니다.
-카테고리를 새로 만들면 `_config.yml`의 `category_urls`, `category_labels`에도 링크와 표시 이름을 등록합니다.
+기본 주소는 빌드 시 자동 생성됩니다. 별도 고정 주소가 필요할 때만
+`_pages/`에 해당 페이지를 만들고 `_config.yml`에서 분야 주소는 `category_urls`,
+표시 이름은 `category_labels`, 하위 유형 주소는 `navbar_list`의 `children`에 지정합니다.
 
 홈과 상단 메뉴는 `_pages/projects.md`의 제목과 경로를 공유합니다. `_includes/portfolio.html`에서 두 화면의 목록을 만듭니다.
 `Projects` 글과 `project_title`이 있는 글을 최신순으로 모읍니다. 시리즈는 첫 글에만 `project_title`을 설정하세요.

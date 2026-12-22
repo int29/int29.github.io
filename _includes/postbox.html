@@ -2,7 +2,7 @@
 <div class="entry{% if post.categories contains 'Projects' %} project{% endif %}">
   <a class="text-dark" href="{{ post.url | relative_url }}">
     <small>{{ site.category_labels[category] | default: category | escape }}{% if post.kind and include.compact != true %}
-      {% assign topic = site.navbar_list | where: 'category', category | first %}
+      {% assign topic = site.research_fields | where: 'category', category | first %}
       {% assign subtype = topic.children | where: 'kind', post.kind | first %}
       {% if subtype %} / {{ subtype.title | escape }}{% endif %}
     {% endif %}</small>

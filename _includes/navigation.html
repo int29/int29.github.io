@@ -26,12 +26,9 @@
       <div class="nav-panel" id="nav-research">
         <a class="nav-all" href="{{ site.posts_path | relative_url }}">전체 글 <span aria-hidden="true">→</span></a>
         <div class="nav-fields">
-          {% for item in site.category_urls %}
-            {% assign key = item[0] %}
-            {% if key == 'Projects' %}{% continue %}{% endif %}
-            {% assign field = site.navbar_list | where: 'category', key | first %}
+          {% for field in site.research_fields %}
             <div>
-              <a href="{{ item[1] | relative_url }}">{{ site.category_labels[key] | escape }}</a>
+              <a href="{{ field.url | relative_url }}">{{ field.title | escape }}</a>
               {% for child in field.children %}
                 <a href="{{ child.url | relative_url }}">{{ child.title | escape }}</a>
               {% endfor %}
