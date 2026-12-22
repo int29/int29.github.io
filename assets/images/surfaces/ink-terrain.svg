@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" preserveAspectRatio="none">
+<g fill="none" stroke="white" stroke-width="2.6" stroke-linejoin="round">
+<path id="wave" d="M-60 445 C100 290 190 570 360 430 S535 525 690 348 S845 470 970 370"/>
+<use href="#wave" transform="translate(0 12) rotate(-0.40 450 410)"/>
+<use href="#wave" transform="translate(0 24) rotate(-0.80 450 410)"/>
+<use href="#wave" transform="translate(0 36) rotate(-1.20 450 410)"/>
+<use href="#wave" transform="translate(0 48) rotate(-1.60 450 410)"/>
+<use href="#wave" transform="translate(0 60) rotate(-2.00 450 410)"/>
+<use href="#wave" transform="translate(0 72) rotate(-2.40 450 410)"/>
+<use href="#wave" transform="translate(0 84) rotate(-2.80 450 410)"/>
+<use href="#wave" transform="translate(0 96) rotate(-3.20 450 410)"/>
+<use href="#wave" transform="translate(0 108) rotate(-3.60 450 410)"/>
+<use href="#wave" transform="translate(0 120) rotate(-4.00 450 410)"/>
+<use href="#wave" transform="translate(0 132) rotate(-4.40 450 410)"/>
+<use href="#wave" transform="translate(0 144) rotate(-4.80 450 410)"/>
+<use href="#wave" transform="translate(0 156) rotate(-5.20 450 410)"/>
+<use href="#wave" transform="translate(0 168) rotate(-5.60 450 410)"/>
+<use href="#wave" transform="translate(0 180) rotate(-6.00 450 410)"/>
+</g></svg>

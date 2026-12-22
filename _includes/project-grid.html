@@ -1,0 +1,35 @@
+{% assign page_size = 6 %}
+{% if include.home %}
+  {% include heading.html title=project_page.title url=project_page.url %}
+{% endif %}
+{% if portfolio.size > 0 %}
+  <div class="project-grid"{% if include.home and portfolio.size > page_size %} data-page-size="{{ page_size }}" id="home-projects"{% endif %}>
+    {% for item in portfolio %}
+      {% assign label = item.project_label | default: site.category_labels[project_page.project_category] %}
+      {% assign name = item.project_title | default: item.title %}
+      {% assign summary = item.project_description | default: item.description %}
+      {% assign stack = item.stack | default: item.tags %}
+      {% capture art %}{% include surface.html item=item index=forloop.index0 %}{% endcapture %}
+        <div class="project-tile" data-art="{{ art }}">
+        {% assign project_key = item.project_id | default: item.slug | uri_escape %}
+        {% assign detail_url = project_page.url | append: '#project-' | append: project_key %}
+        {% include project-cover.html url=detail_url label=label title=name description=summary cover=item.project_cover %}
+        {% if stack.size > 0 %}
+          <ul class="project-tools" aria-label="사용 기술">
+            {% for tool in stack %}<li>{{ tool | escape }}</li>{% endfor %}
+          </ul>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+  {% if include.home and portfolio.size > page_size %}
+    <nav class="project-pager" aria-label="{{ project_page.title | escape }} 페이지" inert>
+      <button type="button" aria-controls="home-projects" aria-label="이전 페이지">‹</button>
+      <span aria-live="polite" aria-atomic="true">1 / {{ portfolio.size | times: 1.0 | divided_by: page_size | ceil }}</span>
+      <button type="button" aria-controls="home-projects" aria-label="다음 페이지">›</button>
+    </nav>
+    <script defer src="{{ '/assets/js/project-pages.js' | relative_url }}"></script>
+  {% endif %}
+{% else %}
+  <p>등록된 프로젝트가 없습니다.</p>
+{% endif %}

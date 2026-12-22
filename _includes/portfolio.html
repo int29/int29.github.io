@@ -1,0 +1,3 @@
+{% assign project_page = site.pages | where: 'menu_key', 'projects' | first %}
+{% assign public_posts = site.posts | where_exp: 'item', 'item.hidden != true' %}
+{% assign portfolio = public_posts | where_exp: 'item', 'item.project_ref == nil' | where: 'section_key', 'projects' %}

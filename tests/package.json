@@ -1,0 +1,6 @@
+{
+  "name": "int29-blog-checks",
+  "private": true,
+  "scripts": { "test": "node browser.cjs ../_site" },
+  "devDependencies": { "playwright": "1.65.0" }
+}

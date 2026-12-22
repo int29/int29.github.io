@@ -1,0 +1,64 @@
+/* int29 · A / H3 / L4 / C3. Shared values for all layouts. */
+:root {
+  --period: #2053ec;
+  --wash: #f1f1f1;
+  --rim: none;
+  --pill: 999px;
+  --thumbnail-ring: #fff5;
+  --paper: #fff;
+  --ink: #000;
+  --blue: #000;
+  --branch: #000;
+  --muted: #252525;
+  --lead: #000;
+  --line: #e6e6e6;
+  --outline: #d5dce7;
+  --fog: #fff;
+  --cover: #000;
+  --on-cover: #fff;
+  --cover-art: url("../images/surfaces/ink-terrain.svg");
+  --art-tide: url("../images/surfaces/ink-tide.svg");
+  --art-fold: url("../images/surfaces/ink-fold.svg");
+  --art-orbit: url("../images/surfaces/ink-orbit.svg");
+  --art-signal: url("../images/surfaces/ink-signal.svg");
+  --art-slope: url("../images/surfaces/ink-slope.svg");
+  --sans: "Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+  --display: "Helvetica Neue",Arial,sans-serif;
+  --mono: Menlo,Consolas,monospace;
+  --text-meta: 14px;
+  --text-ui: 15px;
+  --text-base: 16px;
+  --text-body: 18px;
+  --text-entry: 19px;
+  --text-section: 26px;
+  --text-title: clamp(30px,4vw,46px);
+  --text-hero: clamp(48px,5.55vw,82px);
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s7: 28px;
+  --s8: 32px;
+  --s11: 44px;
+  --radius-control: 9px;
+  --radius-panel: 12px;
+  --radius-cover: 16px;
+  --page-width: 1140px;
+  --reading-width: 820px;
+  --shadow-menu: 0 14px 40px #0002;
+  --shadow-action: none;
+  --backdrop: #1116;
+}
+@media (max-width:900px) {
+  :root { --text-hero: 5.8vw }
+}
+@media (max-width:760px) {
+  :root {
+    --text-hero: clamp(39px,11.8vw,65px);
+    --text-section: 23px;
+    --text-body: 16px;
+    --text-entry: 18px;
+  }
+}

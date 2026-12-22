@@ -1,19 +1,36 @@
 # Site
-name: "평범한 데이터분석 블로그"
-baseurl:
-google_analytics: 'UA-172453834-1'
+name: "int29"
+title: "int29"
+description: "AI, 백엔드, 머신러닝과 데이터 분석 프로젝트를 기록하는 int29의 기술 블로그입니다."
+url: "https://int29.github.io"
+baseurl: ""
+lang: ko-KR
+locale: ko_KR
+timezone: Asia/Seoul
+# GA4 측정 ID(G-로 시작)를 입력하면 production 빌드에서만 활성화됩니다.
+google_analytics: ""
 disqus: 'int29-github-io'
 include: ["_pages"]
 permalink: /:title/
 
 # Authors
 authors:
-  sal:
+  int29: &default_author
     name: int29
     display_name: int29
-    gravatar: './asset/images/avatar2.png'
-    #web:
-    #description:
+    avatar: assets/images/avatar2.png
+    web: https://github.com/int29
+  # 기존 글의 작성자 키도 같은 프로필로 연결합니다.
+  FunCools: *default_author
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      author: int29
+      kind: practice
 
 # Plugins
 plugins:
@@ -21,19 +38,30 @@ plugins:
   - jekyll-sitemap
   - jekyll-feed
   - jekyll-seo-tag
-  - jekyll-archives
-
-# Archives
-jekyll-archives:
-  enabled:
-    - categories
-  layout: archive
-  permalinks:
-    category: '/category/:name/'
 
 # Pagination
 paginate: 10
-paginate_path: /page:num/
+paginate_path: /posts/page:num/
+posts_path: /posts/
+home_recent_count: 6
+
+category_urls:
+  ML: /ML
+  DL: /DL
+  LLM: /LLM
+  Kaggle: /Kaggle
+  Projects: /projects/personal/
+  Dev: /projects/dev/
+  ETC: /ETC
+
+category_labels:
+  ML: 머신러닝
+  DL: 딥러닝
+  LLM: LLM
+  Kaggle: Kaggle
+  Projects: 개인 프로젝트
+  Dev: 개발 환경
+  ETC: 블로그 운영
 
 # Other
 markdown: kramdown
@@ -53,17 +81,85 @@ adsense: "disabled"
 # Lazy Images ("enabled" or "disabled")
 lazyimages: "disabled"
 
+exclude:
+  - changelog.md
+  - LICENSE.txt
+  - README.md
+  - AGENTS.md
+  - Gemfile
+  - Gemfile.lock
+  - docker-compose.yml
+  - Dockerfile
+  - site
+  - scripts
+  - tests
+  - "*.pptx"
 
-
-
-
-
-exclude: [changelog.md, LICENSE.txt, README.md, Gemfile]
-
-# navbar 등록, _config.yaml에 등록되어 있지 않다면 navbar에 노출되지 않음.
-# 실제 작동하게 하려면 _pages/에 .md를 등록해줘야함
-# 순서도 반영됨
+# 상단 메뉴. children이 있으면 2단 메뉴로 표시합니다.
+# url은 _pages/에서 지정한 permalink와 연결됩니다.
 navbar_list:
-  - ML
-  - Kaggle
-  - ETC
+  - title: ML
+    url: /ML
+    category: ML
+    children:
+      - title: 핵심 개념
+        url: /ml/concepts/
+        category: ML
+        kind: concept
+      - title: 논문 리뷰
+        url: /ml/papers/
+        category: ML
+        kind: paper
+      - title: 실습
+        url: /ml/practice/
+        category: ML
+        kind: practice
+  - title: DL
+    url: /DL
+    category: DL
+    children:
+      - title: 핵심 개념
+        url: /dl/concepts/
+        category: DL
+        kind: concept
+      - title: 논문 리뷰
+        url: /dl/papers/
+        category: DL
+        kind: paper
+      - title: 구현
+        url: /dl/practice/
+        category: DL
+        kind: practice
+  - title: LLM
+    url: /LLM
+    category: LLM
+    children:
+      - title: 구조와 개념
+        url: /llm/concepts/
+        category: LLM
+        kind: concept
+      - title: 논문 리뷰
+        url: /llm/papers/
+        category: LLM
+        kind: paper
+      - title: 응용 실습
+        url: /llm/practice/
+        category: LLM
+        kind: practice
+  - title: 프로젝트·개발
+    key: projects
+    url: /projects/
+    categories: [Kaggle, Projects, Dev, ETC]
+    children:
+      - title: Kaggle
+        url: /Kaggle
+        category: Kaggle
+      - title: 개인 프로젝트
+        url: /projects/personal/
+        category: Projects
+      - title: 개발 환경
+        url: /projects/dev/
+        category: Dev
+      - title: 블로그 운영
+        url: /ETC
+        category: ETC

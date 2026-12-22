@@ -3,13 +3,63 @@
 # Change this file for any custom CSS.
 ---
 
+@use "syntax";
+@use "starsnonscss";
+
 /* We need to add display:inline in order to align the '>>' of the 'read more' link */
 .post-excerpt p {
 	display:inline;
 }
 
-// Import partials from `sass_dir` (defaults to `_sass`)
-@import
-	"syntax",
-    "starsnonscss"
-;
+.search-result a { color: #d9230f; }
+.search-result p { overflow-wrap: anywhere; }
+#search-results-modal .modal-body { max-height: 65vh; overflow-y: auto; }
+
+.mediumnavigation button.nav-link {
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+    text-align: left;
+}
+
+.mediumnavigation button.nav-link:focus-visible {
+    outline: 2px solid #008542;
+    outline-offset: 2px;
+    border-radius: .2rem;
+}
+
+.mediumnavigation .dropdown-menu {
+    min-width: 12rem;
+    padding: .4rem 0;
+    list-style: none;
+    box-shadow: 0 .4rem 1.2rem rgba(0, 0, 0, .08);
+}
+
+.mediumnavigation .dropdown-item {
+    padding: .6rem 1rem;
+}
+
+.mediumnavigation .dropdown-item.active,
+.mediumnavigation .dropdown-item:active {
+    background: #f0f7f3;
+    color: #166534;
+}
+
+@media (max-width: 1199.98px) {
+    .mediumnavigation .navbar-collapse {
+        max-height: calc(100vh - 65px);
+        max-height: calc(100dvh - 65px);
+        overflow-y: auto;
+        padding-bottom: .5rem;
+    }
+
+    .mediumnavigation button.nav-link {
+        width: 100%;
+    }
+
+    .mediumnavigation .dropdown-menu {
+        margin: 0 0 .5rem .75rem;
+        box-shadow: none;
+    }
+}

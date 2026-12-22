@@ -1,0 +1,18 @@
+<a class="directory-row spotlight" data-field="{{ field | escape }}" data-count="{{ logs.size }}" data-date="{{ logs.first.date | date: '%s' }}" data-art="{{ art }}" href="#project-{{ key | uri_escape }}">
+  <div class="space project-banner">
+    {% if item.project_cover %}<img class="project-art" src="{{ item.project_cover | relative_url | escape }}" alt="">{% endif %}
+    <span>{{ field | escape }}</span>
+    <h2>{{ item.project_title | default: item.title | escape }}</h2>
+    <span>{{ item.project_description | default: item.description | escape }}</span>
+  </div>
+  <div class="spot-copy">
+    <span class="spot-meta">개발 기록 {{ logs.size }}편 <time datetime="{{ logs.first.date | date: '%F' }}">{{ logs.first.date | date: '%Y.%m.%d' }} 업데이트</time></span>
+    <h3>{{ item.project_question | default: item.goal | default: item.description | default: item.title | escape }}</h3>
+    {% assign summary = item.role | default: item.project_overview | default: item.description %}
+    {% if summary and summary != item.description or item.goal or item.project_question %}<p>{{ summary | escape }}</p>{% endif %}
+    {% if stack.size > 0 %}
+      <ul class="project-tools">{% for tool in stack %}<li>{{ tool | escape }}</li>{% endfor %}</ul>
+    {% endif %}
+    <span class="spot-link">프로젝트 상세 보기 <span aria-hidden="true">→</span></span>
+  </div>
+</a>

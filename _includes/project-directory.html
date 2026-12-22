@@ -1,0 +1,41 @@
+<section id="project-directory" aria-labelledby="directory-title">
+  <div class="portfolio-heading">
+    <h1 id="directory-title" tabindex="-1">{{ page.title | escape }} <span id="project-count" aria-live="polite">{{ portfolio.size }}개</span></h1>
+    {% if portfolio.size > 1 %}
+      <div class="directory-controls">
+        <input type="search" id="project-search" aria-label="프로젝트 검색" placeholder="프로젝트명, 기술 검색">
+        <select id="project-order" aria-label="프로젝트 정렬">
+          <option value="new">최근 기록순</option>
+          <option value="title">이름순</option>
+          <option value="count">기록 많은 순</option>
+        </select>
+      </div>
+    {% endif %}
+  </div>
+  {% assign fields = '' | split: ',' %}
+  {% for item in portfolio %}
+    {% assign field = item.project_label | default: site.category_labels[page.project_category] %}
+    {% unless fields contains field %}{% assign fields = fields | push: field %}{% endunless %}
+  {% endfor %}
+  <div class="filters" id="project-filters" aria-label="분야 선택" role="group"{% if fields.size < 2 %} hidden{% endif %}>
+    {% if fields.size > 1 %}
+      <button type="button" data-field="" aria-pressed="true">전체</button>
+      {% for field in fields %}
+        <button type="button" data-field="{{ field | escape }}" aria-pressed="false">{{ field | escape }}</button>
+      {% endfor %}
+    {% endif %}
+  </div>
+  <div id="directory-rows">
+    {% for item in portfolio %}
+      {% assign key = item.project_id | default: item.slug %}
+      {% assign logs = public_posts | where_exp: 'entry', 'entry.url == item.url or entry.project_ref == key' %}
+      {% assign field = item.project_label | default: site.category_labels[page.project_category] %}
+      {% assign stack = item.stack | default: item.tags %}
+      {% capture art %}{% include surface.html item=item index=forloop.index0 %}{% endcapture %}
+      {% include project-spotlight.html %}
+    {% else %}
+      <p>등록된 프로젝트가 없습니다.</p>
+    {% endfor %}
+  </div>
+  <div id="directory-empty" hidden>일치하는 프로젝트가 없습니다. <button type="button">필터 초기화</button></div>
+</section>

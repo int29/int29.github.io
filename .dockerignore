@@ -1,0 +1,9 @@
+.git
+.idea
+.jekyll-cache
+_site
+vendor
+node_modules
+tests/node_modules
+tests/artifacts
+*.pptx

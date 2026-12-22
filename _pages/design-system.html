@@ -1,0 +1,96 @@
+---
+layout: default
+permalink: /design-system/
+title: 디자인 시스템
+sitemap: false
+---
+<div class="guide">
+  <h1>디자인 시스템</h1>
+  <p>int29의 기술 글과 프로젝트에 사용하는 공통 스타일입니다. 화면 크기를 바꾸면 현재 적용된 값이 표시됩니다.</p>
+  <section>
+    <h2>브랜드</h2>
+    <div class="specimens">
+      <div>{% include brand.html %}<p>L4 · 코드 브래킷</p></div>
+      <div>{% include orb.html %}<p>H3 · 궤도 구체</p></div>
+      <div>{% assign project_page = site.pages | where: 'menu_key', 'projects' | first %}{% assign sample = site.posts | where_exp: 'item', 'item.hidden != true' | where_exp: 'item', 'item.project_title' | first %}{% include project-cover.html url=project_page.url label="C3" title="프로젝트 커버" description="지형 스캔" %}<p>C3 · 지형 스캔</p></div>
+    </div>
+  </section>
+  <section>
+    <h2>프로젝트 커버</h2>
+    <div class="specimens">
+      {% assign styles = "terrain,tide,fold,orbit,signal,slope" | split: "," %}
+      {% for style in styles %}<div data-art="{{ style }}"><span class="directory-cover"></span><p>{{ style }}</p></div>{% endfor %}
+    </div>
+  </section>
+  <section>
+    <h2>색상</h2>
+    <div class="palette">
+      {% assign colors = "ink,period,branch,muted,line,fog,paper,cover,on-cover" | split: "," %}
+      {% for color in colors %}
+        <div><div class="chip" style="background:var(--{{ color }})"></div><code data-value="--{{ color }}">--{{ color }}</code></div>
+      {% endfor %}
+    </div>
+  </section>
+  <section>
+    <h2>글자 크기</h2>
+    {% assign sizes = "hero,title,section,entry,body,ui,meta" | split: "," %}
+    {% assign samples = "Engineer,기술 블로그,프로젝트,데이터 탐색하기,승객의 출발지별 전송 비율을 비교합니다.,전체 글 보기,2024.08.10" | split: "," %}
+    {% for size in sizes %}
+      <div class="spec-line">
+        <code data-value="--text-{{ size }}">--text-{{ size }}</code>
+        <span style="font-size:var(--text-{{ size }})">{{ samples[forloop.index0] }}</span>
+      </div>
+    {% endfor %}
+  </section>
+  <section>
+    <h2>간격과 모서리</h2>
+    <div class="metrics">
+      {% assign steps = "1,2,3,4,5,6,7,8,11" | split: "," %}
+      {% for step in steps %}
+        <div><i style="width:var(--s{{ step }})"></i><code data-value="--s{{ step }}">--s{{ step }}</code></div>
+      {% endfor %}
+    </div>
+    <div class="metrics">
+      {% assign radii = "control,panel,cover" | split: "," %}
+      {% for r in radii %}
+        <div><i style="border-radius:var(--radius-{{ r }})"></i><code data-value="--radius-{{ r }}">--radius-{{ r }}</code></div>
+      {% endfor %}
+    </div>
+  </section>
+  {% include portfolio.html %}
+  {% assign example = portfolio | first %}
+  {% if example %}
+    {% assign key = example.project_id | default: example.slug %}
+    {% assign logs = public_posts | where_exp: 'entry', 'entry.url == example.url or entry.project_ref == key' | reverse %}
+    <section>
+      {% include heading.html title="프로젝트와 개발 기록" url=project_page.url %}
+      <ol class="history">
+        {% for entry in logs %}
+          {% include project-record.html record=entry first=forloop.first last=forloop.last %}
+        {% endfor %}
+      </ol>
+    </section>
+  {% endif %}
+  <section>
+    <h2>버튼과 글 목록</h2>
+    <div class="actions">
+      <a class="primary" href="{{ '/projects/' | relative_url }}">프로젝트 보기</a>
+      <a href="{{ site.authors.int29.web }}">GitHub ↗</a>
+    </div>
+    {% include heading.html title="최근 글" url=site.posts_path %}
+    {% assign visible = site.posts | where: 'section_key', 'blog' | where_exp: 'post', 'post.hidden != true' %}
+    {% for post in visible limit:2 %}{% include postbox.html %}{% endfor %}
+  </section>
+</div>
+<script>
+  function showValues() {
+    const tokens = getComputedStyle(document.documentElement);
+    document.querySelectorAll('[data-value]').forEach(el => {
+      const key = el.dataset.value;
+      const value = key.startsWith('--text-') ? getComputedStyle(el.nextElementSibling).fontSize : tokens.getPropertyValue(key).trim();
+      el.textContent = key + '  ' + value;
+    });
+  }
+  showValues();
+  window.addEventListener('resize', showValues);
+</script>

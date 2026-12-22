@@ -1,25 +1,26 @@
 {% if paginator.total_pages > 1 %}
 <div class="pagination">
   {% if paginator.previous_page %}
-    <a class="ml-1 mr-1" href="{{ paginator.previous_page_path | prepend: site.baseurl | replace: '//', '/' }}">&laquo; Prev</a>
+    <a class="ml-1 mr-1" href="{{ paginator.previous_page_path | relative_url }}">&laquo; 이전</a>
   {% else %}
-    <span>&laquo; Prev</span>
+    <span>&laquo; 이전</span>
   {% endif %}
 
   {% for page in (1..paginator.total_pages) %}
     {% if page == paginator.page %}
-      <span class="ml-1 mr-1">{{ page }}</span>
+      <span class="ml-1 mr-1" aria-current="page">{{ page }}</span>
     {% elsif page == 1 %}
-      <a class="ml-1 mr-1" href="{{ paginator.previous_page_path | prepend: site.baseurl | replace: '//', '/' }}">{{ page }}</a>
+      <a class="ml-1 mr-1" href="{{ site.posts_path | relative_url }}">{{ page }}</a>
     {% else %}
-      <a class="ml-1 mr-1" href="{{ site.paginate_path | prepend: site.baseurl | replace: '//', '/' | replace: ':num', page }}">{{ page }}</a>
+      {% assign pagination_url = site.paginate_path | replace: ':num', page %}
+      <a class="ml-1 mr-1" href="{{ pagination_url | relative_url }}">{{ page }}</a>
     {% endif %}
   {% endfor %}
 
   {% if paginator.next_page %}
-    <a class="ml-1 mr-1" href="{{ paginator.next_page_path | prepend: site.baseurl | replace: '//', '/' }}">Next &raquo;</a>
+    <a class="ml-1 mr-1" href="{{ paginator.next_page_path | relative_url }}">다음 &raquo;</a>
   {% else %}
-    <span>Next &raquo;</span>
+    <span>다음 &raquo;</span>
   {% endif %}
 </div>
 {% endif %}

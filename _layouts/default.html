@@ -1,221 +1,53 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ site.lang | replace: '_', '-' }}">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-
-<!--<link rel="icon" href="{{ site.baseurl }}/assets/images/logo.png">-->
-
-<title>{{ page.title }} | {{site.name }}</title>
-
-{% seo %}
-
-<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css" integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
-<link href="{{ site.baseurl }}/assets/css/screen.css" rel="stylesheet">
-<link href="{{ site.baseurl }}/assets/css/main.css" rel="stylesheet">
-<script src="{{ site.baseurl }}/assets/js/jquery.min.js"></script>
-
-<meta name="naver-site-verification" content="111dc926074bde5641531a3fd52c7875eda109e7" />
-
-
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    {% seo %}
+    {% feed_meta %}
+    {% if page.url == '/design-system/' %}
+    <meta name="robots" content="noindex">
+    <link rel="stylesheet" href="{{ '/assets/css/guide.css' | relative_url }}">
+    {% endif %}
+    <link rel="icon" href="{{ '/assets/images/mark.svg' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/journal.css' | relative_url }}">
+    <meta name="naver-site-verification" content="111dc926074bde5641531a3fd52c7875eda109e7">
+    {% assign analytics_prefix = site.google_analytics | slice: 0, 2 %}
+    {% if jekyll.environment == 'production' and analytics_prefix == 'G-' %}
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics | url_encode }}"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', {{ site.google_analytics | jsonify }});
+    </script>
+    {% endif %}
 </head>
-
-{% if jekyll.environment == 'production' %}
-
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id={{site.google_analytics}}"></script>
-<script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', '{{site.google_analytics}}');
-</script>
-
-
-{% endif %}
-
-{% capture layout %}{% if page.layout %}layout-{{ page.layout }}{% endif %}{% endcapture %}
-<body class="{{layout}}">
-	<!-- defer loading of font and font awesome -->
-	<noscript id="deferred-styles">
-		<link href="https://fonts.googleapis.com/css?family=Righteous%7CMerriweather:300,300i,400,400i,700,700i" rel="stylesheet">
-		<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.0.13/css/all.css" integrity="sha384-DNOHZ68U8hZfKXOrtjWvjxusGo9WQnrNx2sqG0tfsghAvtVlRW3tvkXWZh58N9jp" crossorigin="anonymous">
-	</noscript>
-
-
-<!-- Begin Menu Navigation
-================================================== -->
-<nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top mediumnavigation nav-down">
-
-    <div class="container pr-0">
-
-    <!-- Begin Logo -->
-    <a class="navbar-brand" href="{{ site.baseurl }}/">{{ site.name }}</a>
-    <!-- End Logo -->
-
-    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarMediumish" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-    <span class="navbar-toggler-icon"></span>
-    </button>
-
-    <div class="collapse navbar-collapse" id="navbarMediumish">
-
-        <!-- Begin Menu -->
-            <ul class="navbar-nav ml-auto">
-                {% if page.url == "/" %}
-                <li class="nav-item active">
-                {% else %}
-                <li class="nav-item">
-                {% endif %}
-                <a class="nav-link" href="{{ site.baseurl }}/">홈</a>
-                </li>
-
-                <!--
-                ===========================================================================
-                사용법 :
-                    1. _config.yml에 navbar_list에 등록 >> (nav bar에 표시됨)
-                    2. _pages/ .md를 생성하고 Title항목을 navbar_list에 입력한 값과 동일하게 입력할것 >> (nav bar클릭시 작동)
-                    ex _config.yml에 ML이라고 등록한 경우 _pages/ .md를 아래와 같이 생성할것
-                        layout : categories
-                        title : ML
-                        permalink : /ML
-                ===========================================================================
-                -->
-
-                {% for category in site.navbar_list %}
-                {% assign section_category = "/" |append : category %}
-                    {% if page.url == section_category %}
-                        <li class="nav-item active">
-                    {% else %}
-                        <li class="nav-item">
-                    {% endif %}
-                        <a class="nav-link" href="{{ section_category }}">{{ category }} </a>
-                        </li>
-                {% endfor %}
-
-                <li class="nav-item">
-                <a target="_blank" class="nav-link" href="https://github.com/int29"><i class="fab fa-github"></i>Github</a>
-                </li>
-
-                {% include search-lunr.html %}
-
-            </ul>
-
-        <!-- End Menu -->
-
-    </div>
-
-    </div>
-</nav>
-<!-- End Navigation
-================================================== -->
-
-<div class="site-content">
-
-<div class="container">
-
-<!-- Site Title
-================================================== -->
-<!--<div class="mainheading">-->
-<!--    <h3 class="sitetitle">{{ site.name }}</h3>-->
-<!--    <p class="lead">{{ site.description }}</p>-->
-<!--</div>-->
-
-<!-- Content
-================================================== -->
-<div class="main-content">
-    {{ content }}
-</div>
-
-{% if site.mailchimp-list %}
-<!-- Bottom Alert Bar
-================================================== -->
-<div class="alertbar">
-	<div class="container text-center">
-		<span><img src="{{ site.baseurl }}/{{ site.logo }}" alt="{{site.title}}"> &nbsp; Never miss a <b>story</b> from us, subscribe to our newsletter</span>
-        <form action="{{site.mailchimp-list}}" method="post" name="mc-embedded-subscribe-form" class="wj-contact-form validate" target="_blank" novalidate>
-            <div class="mc-field-group">
-            <input type="email" placeholder="Email" name="EMAIL" class="required email" id="mce-EMAIL" autocomplete="on" required>
-            <input type="submit" value="Subscribe" name="subscribe" class="heart">
-            </div>
-        </form>
-	</div>
-</div>
-{% endif %}
-    
-</div>
-
-<!--&lt;!&ndash; Categories Jumbotron-->
-<!--================================================== &ndash;&gt;-->
-<!--<div class="jumbotron fortags">-->
-<!--	<div class="d-md-flex h-100">-->
-<!--		<div class="col-md-4 transpdark align-self-center text-center h-100">-->
-<!--            <div class="d-md-flex align-items-center justify-content-center h-100">-->
-<!--                <h2 class="d-md-block align-self-center py-1 font-weight-light">Explore <span class="d-none d-md-inline">→</span></h2>-->
-<!--            </div>-->
-<!--		</div>-->
-<!--		<div class="col-md-8 p-5 align-self-center text-center">-->
-<!--            {% assign categories_list = site.categories %}-->
-<!--            {% if categories_list.first[0] == null %}-->
-<!--                {% for category in categories_list %}-->
-<!--                    <a class="mt-1 mb-1" href="{{site.baseurl}}/categories#{{ category | url_escape | strip | replace: ' ', '-' }}">{{ category | camelcase }} ({{ site.tags[category].size }})</a>-->
-<!--                {% endfor %}-->
-<!--            {% else %}-->
-<!--                {% for category in categories_list %}-->
-<!--                    <a class="mt-1 mb-1" href="{{site.baseurl}}/categories#{{ category[0] | url_escape | strip | replace: ' ', '-' }}">{{ category[0] | camelcase }} ({{ category[1].size }})</a>-->
-<!--                {% endfor %}-->
-<!--            {% endif %}-->
-<!--            {% assign categories_list = nil %}-->
-<!--		</div>-->
-<!--	</div>-->
-<!--</div>-->
-
-<!-- Begin Footer
-================================================== -->
-<footer class="footer">
-    <div class="container">
-        <div class="row">
-            <div class="col-md-6 col-sm-6 text-center text-lg-left">
-                Copyright © {{ site.time | date: "%Y" }} {{ site.name }} 
-            </div>
-            <div class="col-md-6 col-sm-6 text-center text-lg-right"></div>
-        </div>
-    </div>
+<body>
+<a class="skip-link" href="#main-content">본문 바로가기</a>
+<header class="mediumnavigation">
+  <nav class="wrap" aria-label="주 메뉴">
+    {% include brand.html %}
+    {% include navigation.html %}
+  </nav>
+</header>
+<main class="wrap" id="main-content" tabindex="-1">{{ content }}</main>
+<footer class="wrap">
+  <span>© {{ site.time | date: '%Y' }} int29</span>
+  <a href="{{ site.authors.int29.web }}">GitHub ↗</a>
+  <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
 </footer>
-<!-- End Footer
-================================================== -->
-
-</div> <!-- /.site-content -->
-
-<!-- Scripts
-================================================== -->
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.6/umd/popper.min.js" integrity="sha384-wHAiFfRlMFy6i5SRaxvfOCifBUQy1xHdJ/yoi7FRNXMRBu5WHdZYu1hA6ZOblgut" crossorigin="anonymous"></script>
-
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/js/bootstrap.min.js" integrity="sha384-B0UglyR+jN6CkvvICOB2joaf5I4l3gm9GU6Hc1og6Ls7i6U/mkkaduKaBhlAXv9k" crossorigin="anonymous"></script>
-<script src="{{ site.baseurl }}/assets/js/mediumish.js"></script>
-
-<!--Latex scripts-->
-<script src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>
-<script type="text/x-mathjax-config">
-    MathJax.Hub.Config({
-      tex2jax: {
-        skipTags: ['script', 'noscript', 'style', 'textarea', 'pre'],
-        inlineMath: [ ['$','$'], ['\\(','\\)'] ]
-      }
-    });
-</script>
-
-
-    {% if site.lazyimages == "enabled" %}
-<script src="{{ site.baseurl }}/assets/js/lazyload.js"></script>
+<script src="{{ '/assets/js/journal.js' | relative_url }}"></script>
+{% if page.layout == 'post' or page.notebook %}
+    <script type="text/x-mathjax-config">
+        MathJax.Hub.Config({
+            tex2jax: {
+                skipTags: ['script', 'noscript', 'style', 'textarea', 'pre'],
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            }
+        });
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
 {% endif %}
-
-<script src="{{ site.baseurl }}/assets/js/ie10-viewport-bug-workaround.js"></script> 
-
-{% if page.layout == 'post' %}
-<script id="dsq-count-scr" src="//{{site.disqus}}.disqus.com/count.js"></script>
-{% endif %}
-<!--    <link href="{{ site.baseurl }}/assets/css/gruvbox.dark.css" rel="stylesheet" >-->
-
 </body>
 </html>

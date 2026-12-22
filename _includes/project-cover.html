@@ -1,0 +1,8 @@
+<a class="space" href="{{ include.url | relative_url }}">
+  {% if include.cover %}
+    <img class="project-art" src="{{ include.cover | relative_url | escape }}" alt="" loading="lazy">
+  {% endif %}
+  <span>{{ include.label | escape }}</span>
+  <strong>{{ include.title | escape }}</strong>
+  {% if include.description %}<span>{{ include.description | escape }}</span>{% endif %}
+</a>

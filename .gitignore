@@ -3,3 +3,11 @@ _site
 *.swp
 .sass-cache
 *~
+.idea/
+.jekyll-cache/
+.jekyll-metadata
+.bundle/
+vendor/
+node_modules/
+tests/artifacts/
+__pycache__/

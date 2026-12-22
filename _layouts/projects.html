@@ -1,0 +1,58 @@
+---
+layout: default
+---
+{% include portfolio.html %}
+<div class="portfolio">
+  {% include project-directory.html %}
+  {% include project-switcher.html %}
+  {% for item in portfolio %}
+    {% assign project_key = item.project_id | default: item.slug %}
+    {% assign name = item.project_title | default: item.title %}
+    {% assign stack = item.stack | default: item.tags %}
+    {% assign records = public_posts | where_exp: 'entry', 'entry.url == item.url or entry.project_ref == project_key' | reverse %}
+    {% capture art %}{% include surface.html item=item index=forloop.index0 %}{% endcapture %}
+    <section class="project-detail" data-art="{{ art }}" id="project-{{ project_key | uri_escape }}" aria-label="{{ name | escape }}">
+      <div class="project-overview">
+        <div class="space project-banner">
+          {% if item.project_cover %}<img class="project-art" src="{{ item.project_cover | relative_url | escape }}" alt="">{% endif %}
+          <span>{{ item.project_label | default: site.category_labels[page.project_category] | escape }}</span>
+          <h1 tabindex="-1">{{ name | escape }}</h1>
+          <span>{{ item.project_description | default: item.description | escape }}</span>
+        </div>
+        <div class="project-info">
+          <h2>프로젝트 개요</h2>
+          {% if item.project_overview %}<p>{{ item.project_overview | escape }}</p>{% endif %}
+          <dl>
+            {% if item.goal %}<dt>목표</dt><dd>{{ item.goal | escape }}</dd>{% endif %}
+            {% if item.problem %}<dt>문제점</dt><dd>{{ item.problem | escape }}</dd>{% endif %}
+            {% if item.role %}<dt>담당 업무</dt><dd>{{ item.role | escape }}</dd>{% endif %}
+            {% if item.finding %}<dt>분석 결과</dt><dd>{{ item.finding | escape }}</dd>{% endif %}
+            {% if stack.size > 0 %}
+              <dt>사용 기술</dt><dd><ul class="project-tools">{% for tool in stack %}<li>{{ tool | escape }}</li>{% endfor %}</ul></dd>
+            {% endif %}
+            {% if item.repository %}<dt>저장소</dt><dd><a href="{{ item.repository | escape }}">GitHub ↗</a></dd>{% endif %}
+          </dl>
+          {% unless item.project_overview or item.goal or item.problem or stack.size > 0 %}
+            <a href="{{ item.url | relative_url }}">프로젝트 소개 읽기 ↗</a>
+          {% endunless %}
+        </div>
+      </div>
+      <div class="project-reading{% if item.chart %} with-plot{% endif %}">
+      {% if item.chart %}{% include project-evidence.html project=item %}{% endif %}
+      <div>
+      <div class="history-title">
+        <h2>프로젝트와 개발 기록</h2><span>{{ records.size }}편</span>
+      </div>
+      <ol class="history">
+        {% for entry in records %}
+          {% include project-record.html record=entry first=forloop.first last=forloop.last %}
+        {% endfor %}
+      </ol>
+      </div>
+      </div>
+    </section>
+  {% endfor %}
+</div>
+{% if portfolio.size > 0 %}
+  <script src="{{ '/assets/js/projects.js' | relative_url }}"></script>
+{% endif %}

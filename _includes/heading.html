@@ -1,0 +1,6 @@
+<div class="heading">
+  <h2>{{ include.title | escape }}</h2>
+  {% if include.url %}
+    <a href="{{ include.url | relative_url }}" aria-label="{{ include.title | escape }} 전체 보기">전체 보기 ↗</a>
+  {% endif %}
+</div>

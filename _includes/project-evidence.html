@@ -1,0 +1,12 @@
+{% assign plot = include.project.chart %}
+<figure class="evidence">
+  <figcaption>{{ plot.title | escape }}</figcaption>
+  {% for pair in plot.percent %}
+    <div class="bar-row">
+      <span>{{ pair[0] | escape }}</span>
+      <span class="bar-track"><i style="width:{{ pair[1] | at_least: 0 | at_most: 100 }}%"></i></span>
+      <strong>{{ pair[1] | escape }}%</strong>
+    </div>
+  {% endfor %}
+  {% if plot.note %}<p>{{ plot.note | escape }}</p>{% endif %}
+</figure>

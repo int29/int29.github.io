@@ -1,49 +1,33 @@
 ---
 layout: default
-title: Home
+title: 홈
 ---
-
-{% if page.url == "/" %}
-
-<!-- Featured
-================================================== -->
-<section class="featured-posts">
-    <div class="section-title">
-        <h2><span>시리즈1화 모음</span></h2>
+{% include portfolio.html %}
+<section class="intro">
+  <div>
+    <h1>AI &amp; Backend<br>Engineer<span>.</span></h1>
+    <p>데이터를 분석하고 모델을 서비스로 연결하는 과정에서 <br>배운 것과 직접 만든 프로젝트를 기록합니다.</p>
+    <div class="actions">
+      <a class="primary" href="{{ project_page.url | relative_url }}">{{ project_page.title | escape }} 보기</a>
+      <a href="{{ site.authors.int29.web }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.06.66-3.7-1.3-3.7-1.3-.5-1.28-1.22-1.62-1.22-1.62-1-.68.08-.67.08-.67 1.1.08 1.68 1.14 1.68 1.14.98 1.68 2.57 1.2 3.2.92.1-.71.38-1.2.7-1.47-2.44-.28-5.01-1.22-5.01-5.44 0-1.2.43-2.19 1.13-2.96-.12-.28-.49-1.4.11-2.92 0 0 .92-.3 3.03 1.13a10.5 10.5 0 0 1 5.51 0c2.1-1.43 3.02-1.13 3.02-1.13.6 1.52.23 2.64.12 2.92.7.77 1.13 1.76 1.13 2.96 0 4.23-2.58 5.16-5.03 5.43.4.35.75 1.02.75 2.06v3c0 .3.2.64.76.53A11 11 0 0 0 12 1"/></svg>GitHub ↗</a>
     </div>
-    <div class="row">
-        {% for post in site.posts %}
-        {% if post.featured == true %}
-        {% include featuredbox.html %}
-        {% endif %}
-        {% endfor %}
-    </div>
+  </div>
+  {% include orb.html %}
 </section>
-{% endif %}
-
-<!-- Posts Index By Categories
-================================================== -->
-{% for category in site.categories %}
-{% assign section_category = category[0] %}
-<section class="recent-posts">
-    <div class="section-title"><h2><span>{{ category[0] }} 최신글</span></h2></div>
-    <div class="row listrecent">
-        {% for post in paginator.posts %}
-        {% if post.categories[0] == section_category %}
-        {% include postbox.html %}
-        {% endif %}
-        {% endfor %}
-    </div>
-</section>
-{% endfor %}
-
-
-<!-- Pagination
-================================================== -->
-<div class="bottompagination">
-    <div class="pointerup"><i class="fa fa-caret-up"></i></div>
-    <span class="navigation" role="navigation">
-    {% include pagination.html %}
-</span>
+<div class="shelf">
+  <section class="featured-posts">
+    {% include project-grid.html home=true %}
+  </section>
+  <section class="home-recent">
+    {% include heading.html title="최근 글" url=site.posts_path %}
+    {% assign shown = 0 %}
+    {% for post in public_posts %}
+      {% if post.section_key == 'blog' %}
+        {% include postbox.html compact=true %}
+        {% assign shown = shown | plus: 1 %}
+        {% if shown >= site.home_recent_count %}{% break %}{% endif %}
+      {% endif %}
+    {% endfor %}
+    {% if shown == 0 %}<p>아직 등록된 기술 글이 없습니다.</p>{% endif %}
+  </section>
 </div>
-

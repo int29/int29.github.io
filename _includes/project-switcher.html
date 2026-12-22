@@ -1,0 +1,24 @@
+<div id="project-switcher">
+  <div class="portfolio-heading">
+    <a href="{{ page.url | relative_url }}" id="back-to-projects">← 프로젝트 목록</a>
+    {% if portfolio.size > 1 %}
+      <div class="switch-buttons">
+        <button type="button" aria-label="이전 프로젝트 보기">‹</button>
+        <span aria-live="polite"></span>
+        <button type="button" aria-label="다음 프로젝트 보기">›</button>
+      </div>
+    {% endif %}
+  </div>
+  {% if portfolio.size > 1 %}
+    <nav class="project-strip" aria-label="프로젝트 전환">
+      {% for item in portfolio %}
+        {% assign key = item.project_id | default: item.slug %}
+        {% capture art %}{% include surface.html item=item index=forloop.index0 %}{% endcapture %}
+        <a data-art="{{ art }}" href="#project-{{ key | uri_escape }}">
+          <span class="directory-cover"{% if item.project_cover %} style="background-image:url('{{ item.project_cover | relative_url | escape }}')"{% endif %}></span>
+          <span>{{ item.project_title | default: item.title | escape }}</span>
+        </a>
+      {% endfor %}
+    </nav>
+  {% endif %}
+</div>

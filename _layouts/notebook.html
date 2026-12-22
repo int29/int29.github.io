@@ -1,0 +1,66 @@
+---
+layout: default
+---
+<article class="nb" data-mode="all">
+  <header>
+    <div class="nb-meta"><b>Jupyter Notebook</b> · {{ page.kernel | escape }} · <time datetime="{{ page.date | date: '%F' }}">{{ page.date | date: '%Y.%m.%d' }}</time></div>
+    <h1>{{ page.title | escape }}</h1>
+    <p>{{ page.description | escape }}</p>
+    <div class="nb-links">
+      <a download="{{ page.notebook | escape }}" href="{{ '/notebooks/' | append: page.notebook | relative_url }}">↓ .ipynb 다운로드</a>
+      {% if page.repository %}<a href="{{ page.repository | escape }}">GitHub ↗</a>{% endif %}
+      {% if page.colab %}<a href="{{ page.colab | escape }}">Colab ↗</a>{% endif %}
+    </div>
+  </header>
+  <div class="nb-toolbar" hidden>
+    <div role="group" aria-label="노트북 보기">
+      <button data-view="all" aria-pressed="true">전체 보기</button>
+      <button data-view="read" aria-pressed="false">코드 숨기기</button>
+      <button data-view="results" aria-pressed="false">결과만 보기</button>
+    </div>
+    <span aria-live="polite"></span>
+  </div>
+  <div class="nb-body">
+  {{ content }}
+  {% for cell in page.cells %}
+    {% if cell.markdown %}<div class="nb-md">{{ cell.markdown | markdownify }}</div>
+    {% elsif cell.raw %}<pre class="nb-md">{{ cell.raw | escape }}</pre>
+    {% else %}
+      <section class="nb-cell" aria-label="코드 셀 {{ forloop.index }}">
+        <div class="nb-input">
+          <details open><summary>In [{{ cell.count | default: ' ' }}]</summary>
+            <pre tabindex="0" class="highlight"><code>{{ cell.code }}</code></pre>
+          </details>
+          <button class="nb-copy" hidden>복사</button>
+        </div>
+        {% if cell.outputs.size > 0 %}<div class="nb-output">
+          <b>Out [{{ cell.count | default: ' ' }}]</b>
+          {% for out in cell.outputs %}
+            {% if out.headers %}
+              <div class="nb-frame">
+                <div tabindex="0" role="region" aria-label="데이터프레임"><table>
+                  <thead><tr>{% for h in out.headers %}<th scope="col">{{ h | escape }}</th>{% endfor %}</tr></thead>
+                  <tbody>{% for row in out.rows %}<tr>{% for value in row %}<td>{{ value | escape }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+                </table></div>
+              </div>
+            {% elsif out.image %}
+              <figure><a href="{{ out.image | escape }}" aria-label="그래프 확대"><img loading="lazy" src="{{ out.image | escape }}" alt="{{ out.caption | default: '노트북 그래프' | escape }}"></a>
+              <figcaption>{{ out.caption | escape }}</figcaption></figure>
+            {% elsif out.plot %}
+              <figure><div class="nb-plot" data-plot="{{ out.plot | escape }}">{{ out.text | escape }}</div><figcaption>{{ out.caption | escape }}</figcaption></figure>
+            {% elsif out.alert %}
+              <details class="nb-alert"><summary>경고 또는 오류 보기</summary><pre tabindex="0">{{ out.text | escape }}</pre></details>
+            {% else %}<pre tabindex="0">{{ out.text | escape }}</pre>{% endif %}
+          {% endfor %}
+        </div>{% endif %}
+      </section>
+    {% endif %}
+  {% endfor %}
+  </div>
+  <div class="nb-links">
+    {% if page.section_key == 'projects' %}<a href="{{ '/projects/' | relative_url }}#project-{{ page.series_key | uri_escape }}">← 프로젝트 개요와 개발 기록</a>{% else %}
+    <a href="{{ site.posts_path | relative_url }}">전체 글 보기 →</a>{% endif %}
+  </div>
+  <dialog aria-label="그래프 확대"><button>닫기</button><img alt=""></dialog>
+</article>
+<script defer src="{{ '/assets/js/notebook.js' | relative_url }}"></script>

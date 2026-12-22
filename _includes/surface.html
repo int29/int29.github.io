@@ -1,0 +1,4 @@
+{%- assign surfaces = 'terrain,tide,fold,orbit,signal,slope' | split: ',' -%}
+{%- assign position = include.index | modulo: surfaces.size -%}
+{%- assign surface = include.item.project_style | default: surfaces[position] -%}
+{%- if surfaces contains surface -%}{{ surface }}{%- else -%}terrain{%- endif -%}
